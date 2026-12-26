@@ -20,7 +20,7 @@ export function ChatComposer({id,frame,value,onChange,onSend,history,go}){
   {short&&!history.length&&<button type="button" className="wf-chat-register" style={{top:y-32}} onClick={()=>go('389:11937')}>미니팜이 등록되어 있으신가요? <u>등록하기</u></button>}
   <form className="wf-chat-composer" style={{top:y}} onSubmit={e=>{e.preventDefault();onSend()}}>
    <input aria-label="팜이에게 묻기" value={value} onChange={e=>onChange(e.target.value)} placeholder="팜이에게 묻기" maxLength={300} autoComplete="off"/>
-   <button type="submit" aria-label="메시지 전송">↑</button>
+   <button type="submit" aria-label="메시지 전송"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
   </form>
  </>
 }
