@@ -1,4 +1,5 @@
 import React from "react";
+import { CropArtwork, useCrop } from "./CropExperience";
 // Wells design components: native editable JSX from the corresponding Figma screens.
 // 미니팜 체험 (1) 모종 장착 [모바일] · Figma 389:13708
 const S389_13708 = (() => {
@@ -21,6 +22,7 @@ function WellsNavigationBackControl({ className, type = "Header 44" }: WellsNavi
 }
 
 function Component() {
+  const {crop,particle}=useCrop();
   return (
     <div className="relative size-full" data-node-id="389:13708" style={{ backgroundImage: "linear-gradient(135.75913510724783deg, rgb(255, 255, 255) 6.8966%, rgb(248, 255, 253) 35.632%, rgb(237, 249, 255) 64.368%, rgb(246, 255, 249) 93.103%)" }} data-name="미니팜 체험 (1) 모종 장착 [모바일]">
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[25px] left-[195px] text-[#202d25] text-[18px] text-center top-[30px] tracking-[-2%] w-[342px]" data-node-id="389:13709">
@@ -34,16 +36,16 @@ function Component() {
       <div className="absolute bg-[#e0ece6] h-[4px] left-[304px] rounded-[2px] top-[86px] w-[62px]" data-node-id="389:13715" data-name="진행 단계 5" />
       <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[20px] left-[24px] text-[#117539] text-[14px] top-[117px] tracking-[-2%] w-[240px] whitespace-pre-wrap" data-node-id="389:13716">{`01   모종 장착`}</p>
       <div className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[0] left-[24px] text-[#202d25] text-[26px] top-[146px] tracking-[-2%] w-[342px]" data-node-id="389:13717">
-        <p className="leading-[36px] mb-0">배송받은 상추 모종으로</p>
+        <p className="leading-[36px] mb-0">배송받은 {crop} 모종으로</p>
         <p className="leading-[36px]">작은 정원을 시작해요</p>
       </div>
       <div className="absolute h-[266px] left-[24px] rounded-[26px] top-[240px] w-[342px]" data-node-id="389:13718" style={{ backgroundImage: "linear-gradient(160.70995333712784deg, rgb(223, 243, 255) 6.8966%, rgb(237, 252, 248) 50%, rgb(216, 246, 229) 93.103%)" }} data-name="재배 모습" />
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[20px] left-[195px] text-[#14452b] text-[20px] text-center top-[269px] tracking-[-2%] w-[342px]" data-node-id="389:13719">
-        상추 모종
+        {crop} 모종
       </p>
       <div className="absolute h-[154.38px] left-[126.94px] top-[325px] w-[136.12px]" data-node-id="394:2231" data-name="상추 모종 — 배양토">
         <div className="absolute h-[154.38px] left-0 top-0 w-[136.12px]" data-node-id="I394:2231;394:2264" data-name="상추 모종 — 배양토">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={img} />
+          <CropArtwork className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" stage="seedling" />
         </div>
       </div>
       <div className="absolute bg-[#ffffffe6] h-[126px] left-[24px] rounded-[22px] top-[526px] w-[342px]" data-node-id="389:13729" data-name="단계별 안내" />
@@ -91,6 +93,7 @@ function WellsNavigationBackControl({ className, type = "Header 44" }: WellsNavi
 }
 
 function Component() {
+  const {crop,particle}=useCrop();
   return (
     <div className="relative size-full" data-node-id="389:13736" style={{ backgroundImage: "linear-gradient(135.75913510724783deg, rgb(255, 255, 255) 6.8966%, rgb(248, 255, 253) 35.632%, rgb(237, 249, 255) 64.368%, rgb(246, 255, 249) 93.103%)" }} data-name="미니팜 체험 (2) 물 채우기 [모바일]">
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[25px] left-[195px] text-[#202d25] text-[18px] text-center top-[30px] tracking-[-2%] w-[342px]" data-node-id="389:13737">
@@ -109,11 +112,11 @@ function Component() {
       </div>
       <div className="absolute h-[266px] left-[24px] rounded-[26px] top-[240px] w-[342px]" data-node-id="389:13746" style={{ backgroundImage: "linear-gradient(160.70995333712784deg, rgb(223, 243, 255) 6.8966%, rgb(237, 252, 248) 50%, rgb(216, 246, 229) 93.103%)" }} data-name="재배 모습" />
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[20px] left-[195px] text-[#14452b] text-[20px] text-center top-[269px] tracking-[-2%] w-[342px]" data-node-id="389:13747">
-        상추 모종 장착 완료!
+        {crop} 모종 장착 완료!
       </p>
       <div className="absolute h-[154.38px] left-[126.94px] top-[325px] w-[136.12px]" data-node-id="394:2247" data-name="상추 모종 — 배양토">
         <div className="absolute h-[154.38px] left-0 top-0 w-[136.12px]" data-node-id="I394:2247;394:2264" data-name="상추 모종 — 배양토">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={img} />
+          <CropArtwork className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" stage="seedling" />
         </div>
       </div>
       <div className="absolute flex items-center justify-center left-[167.74px] size-[32.527px] top-[299px]" data-node-id="389:13754">
@@ -164,7 +167,7 @@ function Wells164X({ className }: { className?: string }) {
   return (
     <div className={className || "h-[186px] relative w-[164px]"} data-node-id="394:2265" data-name="Wells / 이미지 · 팜이 / 상추 모종 — 배양토 · 164x186">
       <div className="absolute h-[186px] left-0 top-0 w-[164px]" data-node-id="394:2264" data-name="상추 모종 — 배양토">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={img} />
+        <CropArtwork className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" stage="growing" />
       </div>
     </div>
   );
@@ -186,6 +189,7 @@ function WellsNavigationBackControl({ className, type = "Header 44" }: WellsNavi
 }
 
 function Component() {
+  const {crop,particle}=useCrop();
   return (
     <div className="relative size-full" data-node-id="389:13764" style={{ backgroundImage: "linear-gradient(135.75913510724783deg, rgb(255, 255, 255) 6.8966%, rgb(248, 255, 253) 35.632%, rgb(237, 249, 255) 64.368%, rgb(246, 255, 249) 93.103%)" }} data-name="미니팜 체험 (3) 조명 켜기 [모바일]">
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[25px] left-[195px] text-[#202d25] text-[18px] text-center top-[30px] tracking-[-2%] w-[342px]" data-node-id="389:13765">
@@ -204,7 +208,7 @@ function Component() {
       </div>
       <div className="absolute h-[266px] left-[24px] rounded-[26px] top-[240px] w-[342px]" data-node-id="389:13774" style={{ backgroundImage: "linear-gradient(160.70995333712784deg, rgb(223, 243, 255) 6.8966%, rgb(237, 252, 248) 50%, rgb(216, 246, 229) 93.103%)" }} data-name="재배 모습" />
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[20px] left-[195px] text-[#14452b] text-[20px] text-center top-[269px] tracking-[-2%] w-[342px]" data-node-id="389:13775">
-        상추 모종 재배 중
+        {crop} 모종 재배 중
       </p>
       <Wells164X className="absolute h-[186px] left-[117px] top-[309px] w-[164px]" />
       <div className="absolute bg-[#ffffffe6] h-[126px] left-[24px] rounded-[22px] top-[526px] w-[342px]" data-node-id="389:13777" data-name="단계별 안내" />
@@ -240,7 +244,7 @@ function Wells218X({ className }: { className?: string }) {
   return (
     <div className={className || "relative size-[218px]"} data-node-id="394:2284" data-name="Wells / 이미지 · 팜이 / 상추 · 218x218">
       <div className="absolute left-0 size-[218px] top-0" data-node-id="394:2283" data-name="상추">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={img} />
+        <CropArtwork className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" stage="mature" />
       </div>
     </div>
   );
@@ -262,6 +266,7 @@ function WellsNavigationBackControl({ className, type = "Header 44" }: WellsNavi
 }
 
 function Component() {
+  const {crop,particle}=useCrop();
   return (
     <div className="relative size-full" data-node-id="389:13784" style={{ backgroundImage: "linear-gradient(135.75913510724783deg, rgb(255, 255, 255) 6.8966%, rgb(248, 255, 253) 35.632%, rgb(237, 249, 255) 64.368%, rgb(246, 255, 249) 93.103%)" }} data-name="미니팜 체험 (4) 수확하기 [모바일]">
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[25px] left-[195px] text-[#202d25] text-[18px] text-center top-[30px] tracking-[-2%] w-[342px]" data-node-id="389:13785">
@@ -280,7 +285,7 @@ function Component() {
       </div>
       <div className="absolute h-[266px] left-[24px] rounded-[26px] top-[240px] w-[342px]" data-node-id="389:13794" style={{ backgroundImage: "linear-gradient(160.70995333712784deg, rgb(223, 243, 255) 6.8966%, rgb(237, 252, 248) 50%, rgb(216, 246, 229) 93.103%)" }} data-name="재배 모습" />
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[20px] left-[194.5px] text-[#14452b] text-[20px] text-center top-[263px] tracking-[-2%] whitespace-nowrap" data-node-id="389:13795">
-        상추 · 수확 준비 완료
+        {crop} · 수확 준비 완료
       </p>
       <Wells218X className="absolute left-[86px] size-[218px] top-[273px]" />
       <div className="absolute bg-[#ffffffe6] h-[126px] left-[24px] rounded-[22px] top-[526px] w-[342px]" data-node-id="389:13797" data-name="단계별 안내" />
@@ -291,9 +296,9 @@ function Component() {
         <p className="leading-[20px] mb-0">안쪽의 작은 잎은 남겨 두고</p>
         <p className="leading-[20px]">잘 자란 바깥 잎을 따 보세요.</p>
       </div>
-      <a className="absolute bg-[#14452b] content-stretch cursor-pointer flex h-[52px] items-center justify-center left-[24px] rounded-[26px] top-[689px] w-[342px]" data-node-id="394:2290" data-name="상추 수확하기">
+      <a className="absolute bg-[#14452b] content-stretch cursor-pointer flex h-[52px] items-center justify-center left-[24px] rounded-[26px] top-[689px] w-[342px]" data-node-id="394:2290" data-name={crop+" 수확하기"}>
         <p className="[word-break:break-word] font-['Noto_Sans_KR:Medium'] font-medium leading-[22px] relative shrink-0 text-[16px] text-center text-white tracking-[-2%] whitespace-nowrap" data-node-id="I394:2290;519:2120">
-          상추 수확하기
+          {crop} 수확하기
         </p>
       </a>
       <a className="absolute bg-[#e2f5e9] content-stretch cursor-pointer flex h-[52px] items-center justify-center left-[24px] rounded-[26px] top-[753px] w-[342px]" data-node-id="394:2293" data-name="성장 일지 보기">
@@ -317,7 +322,7 @@ function Wells201X({ className }: { className?: string }) {
   return (
     <div className={className || "relative size-[201.409px]"} data-node-id="394:2300" data-name="Wells / 이미지 · 팜이 / 상추 · 201x201">
       <div className="absolute left-0 size-[201.409px] top-0" data-node-id="394:2299" data-name="상추">
-        <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={img} />
+        <CropArtwork className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" stage="harvest" />
       </div>
     </div>
   );
@@ -339,6 +344,7 @@ function WellsNavigationBackControl({ className, type = "Header 44" }: WellsNavi
 }
 
 function Component() {
+  const {crop,particle}=useCrop();
   return (
     <div className="relative size-full" data-node-id="389:13804" style={{ backgroundImage: "linear-gradient(135.75913510724783deg, rgb(255, 255, 255) 6.8966%, rgb(248, 255, 253) 35.632%, rgb(237, 249, 255) 64.368%, rgb(246, 255, 249) 93.103%)" }} data-name="미니팜 체험 (5)수확 완료 [모바일]">
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[25px] left-[195px] text-[#202d25] text-[18px] text-center top-[30px] tracking-[-2%] w-[342px]" data-node-id="389:13805">
@@ -366,7 +372,7 @@ function Component() {
         작은 모종이 수확에 이르기까지
       </p>
       <div className="[word-break:break-word] absolute font-['Noto_Sans_KR:Regular'] font-normal leading-[0] left-[44px] text-[#506359] text-[14px] top-[582px] tracking-[-2%] w-[306px]" data-node-id="389:13819">
-        <p className="leading-[20px] mb-0">물과 빛을 관리하며 상추를 키웠어요.</p>
+        <p className="leading-[20px] mb-0">물과 빛을 관리하며 {particle} 키웠어요.</p>
         <p className="leading-[20px]">이제 우리 집에서도 미니팜을 만나 보세요.</p>
       </div>
       <a className="absolute bg-[#14452b] content-stretch cursor-pointer flex h-[52px] items-center justify-center left-[24px] rounded-[26px] top-[689px] w-[342px]" data-node-id="394:2306" data-name="미니팜 렌탈 알아보기">

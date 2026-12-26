@@ -128,3 +128,12 @@
 .wf-footer-dialog>a{display:block;text-align:center;color:#fff;background:#14452b;padding:12px;margin:18px 0 8px;border-radius:12px;font-size:13px}
 .wf-footer-dialog>button.wf-footer-close{position:absolute;right:16px;top:12px;width:30px;height:30px;display:grid;place-items:center;background:#edf3ef;color:#143f2d;border:0;font-size:22px;padding:0;margin:0}
 .wf-chat-composer button svg{display:block;flex:none}
+/* Fami's body stays attached to the centered disc. Animate only its outer halo. */
+.wf-floating-fami{background:radial-gradient(circle,#fff,#e8f4eb);border:2px solid white;box-shadow:0 6px 24px #143f2d25}
+.wf-floating-fami::before{inset:-2px;background:transparent;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 12px rgba(235,255,244,.65);transform-origin:center;animation:wf-fami-centered-halo 2.8s ease-in-out infinite;z-index:-1}
+@keyframes wf-fami-centered-halo{0%,100%{transform:scale(1);opacity:.94}50%{transform:scale(1.1);opacity:.62}}
+@media(prefers-reduced-motion:reduce){.wf-floating-fami::before{animation:none}}
+/* Back arrows must have enough paint area for the entire chevron. */
+.wf-design [data-node-id$="394:894"]{width:32px!important;min-width:32px!important;overflow:visible!important;padding:4px 8px!important;align-items:center!important}
+.wf-design [data-node-id$="394:893"],.wf-design [data-node-id$="394:2225"]{overflow:visible!important;white-space:nowrap!important;line-height:34px!important}
+.wf-design [data-node-id$="394:2226"],.wf-design [data-node-id$="394:2396"]{overflow:visible!important}
