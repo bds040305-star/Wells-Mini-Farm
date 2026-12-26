@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 // 写真の外形を参考にした部品別の簡易モデル。寸法は実測値ではありません。
-export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
+export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inline = false }) {
   const controller = new AbortController();
   const listen = (target, event, fn) =>
     target.addEventListener(event, fn, { signal: controller.signal });
@@ -129,7 +129,8 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
   // 中央フレーム: 奥が透けないよう内部背面・床・天井を別々に置く。
   const body = part("본체 프레임", [0, 0, 0], [0, 0, 0]);
   add(body, 3.35, 0.16, 2.25, 0, -1.35, 0, inside);
-  add(body, 3.35, 0.14, 2.25, 0, 1.43, 0, white);
+  const lid = part("상부 커버", [0, 1.43, 0], [0, 1.15, 0]);
+  add(lid, 3.35, 0.16, 2.25, 0, 0, 0, white);
   add(body, 2.98, 2.58, 0.09, 0, 0, -1.02, inside);
   add(body, 0.1, 2.64, 2.2, -1.62, 0, 0, inside);
   add(body, 0.1, 2.64, 2.2, 1.62, 0, 0, inside);
@@ -140,7 +141,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
   add(top, 1.25, 0.18, 0.025, 0.2, 0, 0.125, dark, 0.02);
   for (let i = 0; i < 4; i++)
     add(top, 0.09, 0.06, 0.02, -0.23 + i * 0.24, 0, 0.147, teal, 0.01);
-  const door = part("전면 도어", [0, -0.02, 1.25], [0, 0.15, 2.35]);
+  const door = part("전면 도어", [0, -0.02, 1.25], [-1.12, 0.15, 1.85]);
   add(door, 3.22, 0.16, 0.16, 0, 1.01, 0);
   add(door, 3.22, 0.16, 0.16, 0, -1.01, 0);
   add(door, 0.16, 2.0, 0.16, -1.53, 0, 0);
@@ -150,7 +151,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
   const tank = part("저수조", [0, -1.24, 1.23], [0, -0.65, 1.85]);
   add(tank, 3.16, 0.36, 0.45, 0, 0, 0);
   add(tank, 1.04, 0.055, 0.03, 0, 0, 0.25, silver, 0.01);
-  const base = part("포트 베이스", [0, -1.13, 0.25], [0, -1.3, 0.45]);
+  const base = part("포트 베이스", [0, -1.13, 0.25], [0, -0.32, 0.45]);
   add(base, 2.76, 0.12, 1.3, 0, 0, 0, inside);
   for (const x of [-0.72, 0.72]) {
     const ring = new THREE.Mesh(
@@ -160,6 +161,22 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
     ring.rotation.x = Math.PI / 2;
     ring.position.set(x, 0.09, 0);
     base.add(ring);
+  }
+  // Actual supplied lettuce cutout, placed on crossed transparent leaf planes.
+  const lettuceTexture = new THREE.TextureLoader().load(import.meta.env.BASE_URL + "wells-figma/30815e477a9e1247.png");
+  lettuceTexture.colorSpace = THREE.SRGBColorSpace;
+  lettuceTexture.anisotropy = 4;
+  const lettuceMaterial = new THREE.MeshStandardMaterial({map:lettuceTexture, transparent:true, alphaTest:0.20, side:THREE.DoubleSide, roughness:0.93, depthWrite:true});
+  const seedCupMaterial = new THREE.MeshStandardMaterial({color:0x857e58,roughness:0.94});
+  for(const [ix,x] of [-0.87,0,0.87].entries()) for(const [iz,z] of [-0.33,0.33].entries()) {
+    const plant=new THREE.Group();
+    const cup=new THREE.Mesh(new THREE.CylinderGeometry(.16,.12,.09,20),seedCupMaterial);cup.position.y=.08;plant.add(cup);
+    const plantSize=.92+(ix+iz)%3*.06;
+    for(const angle of [0,Math.PI/2,Math.PI/4]) {
+      const leaf=new THREE.Mesh(new THREE.PlaneGeometry(plantSize,plantSize*1.12),lettuceMaterial);
+      leaf.position.y=.53;leaf.rotation.y=angle+ix*.22+iz*.15;leaf.castShadow=true;plant.add(leaf);
+    }
+    plant.position.set(x,.04,z);base.add(plant);
   }
   const back = part("뒷면 커버", [0, 0, -1.2], [0, 0.15, -2.05]);
   add(back, 3.3, 2.94, 0.2, 0, 0, 0);
@@ -211,7 +228,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
   scene.add(floor);
   let amount = 0,
     targetAmount = 0,
-    zoom = 15,
+    zoom = inline ? 9 : 15,
     drag = false,
     lastX = 0,
     lastY = 0,
@@ -221,13 +238,14 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
   function updateScroll() {
     const rect = journey.getBoundingClientRect();
     targetAmount = THREE.MathUtils.clamp(
-      -rect.top / Math.max(1, rect.height - innerHeight),
+      inline ? (innerHeight * .84 - rect.top) / Math.max(1, innerHeight * .54) : -rect.top / Math.max(1, rect.height - innerHeight),
       0,
       1,
     );
     onProgress(targetAmount);
   }
   listen(window, "scroll", updateScroll);
+  if(!inline)listen(journey,"wheel",e=>{targetAmount=THREE.MathUtils.clamp(targetAmount+e.deltaY/900,0,1);onProgress(targetAmount)});
   listen(window, "resize", updateScroll);
   updateScroll();
   listen(canvas, "pointerdown", (e) => {
@@ -283,7 +301,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
       h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = w < 600 ? zoom * 1.5 : zoom;
+    camera.position.z = inline ? zoom : w < 600 ? zoom * 1.5 : zoom;
     camera.updateProjectionMatrix();
   }
   const resizeObserver = new ResizeObserver(resize);
@@ -310,7 +328,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
       p.g.position.copy(p.base).addScaledVector(p.delta, delayed);
     }
     camera.position.z =
-      stage.clientWidth < 600
+      inline ? zoom * (1 + delayed * .43) : stage.clientWidth < 600
         ? zoom * (1.5 + delayed * 0.65)
         : zoom * (1 + delayed * 0.15);
     renderer.render(scene, camera);
@@ -362,6 +380,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {} }) {
       });
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
+      lettuceTexture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

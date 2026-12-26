@@ -53,3 +53,60 @@
 .wf-back-fallback{position:absolute;z-index:30;background:transparent;border:0;padding:0;pointer-events:auto}
 @media(max-width:350px){.wf-fixed-farm{padding-left:10px;padding-right:10px;gap:4px}.wf-farm-account{gap:6px}.wf-farm-avatar{width:34px;height:34px}.wf-farm-copy{font-size:10px}.wf-farm-copy>strong{font-size:13px;gap:3px}.wf-farm-status{font-size:10px}.wf-farm-actions{gap:4px}.wf-farm-actions button{width:24px}.wf-farm-actions img{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.wf-design [data-node-id="389:14514"]>div,.wf-veg-scroll button.sel::after{transition:none;animation:none}}
+
+/* Focus stays inside controls; no duplicate outer outlines. */
+.wf-shell :is(button,input,textarea,a):focus-visible{outline:2px solid #2f8f4e;outline-offset:-2px}
+.wf-shell :is(input,textarea):focus,.wf-shell .wf-field:focus-visible{outline:none;box-shadow:none;border-color:#2f8f4e}
+.wf-shell :is(button,a):focus:not(:focus-visible){outline:none}
+.wf-control-switch{position:absolute;z-index:29;display:flex;align-items:center;justify-content:flex-start;border:0;border-radius:999px;padding:4px;background:#bccbc0;cursor:pointer;transition:background .16s}
+.wf-control-switch.on{background:#228e48;justify-content:flex-end}
+.wf-control-switch span{width:var(--thumb);height:var(--thumb);background:white;border-radius:50%;display:block;box-shadow:0 1px 3px #143f2d22}
+.wf-control-switch[aria-label="물 보충 알림 받기"]{padding:2px}
+.wf-control-switch[aria-label="물 보충 알림 받기"] span{width:17px;height:17px}
+.wf-design [data-name="전원 스위치"],.wf-design [data-node-id="394:996"],.wf-design [data-name="알림 ON"]{visibility:hidden!important}
+.wf-canvas[data-view="389:13991"] .wf-design [data-name="알림 받기"]>div:last-child{visibility:hidden!important}
+.wf-design [data-name^="회전 눈금"],.wf-design [data-name*="회전 트랙"],.wf-design [data-name*="회전 핸들"]{visibility:hidden!important}
+.wf-light-control{position:absolute;z-index:25;pointer-events:none}
+.wf-light-art{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.wf-light-touch{position:absolute;left:16px;right:16px;top:0;height:270px;touch-action:none;pointer-events:auto;cursor:grab;border-radius:50%}
+.wf-light-touch:active{cursor:grabbing}
+.wf-dial-end{position:absolute;pointer-events:auto;border:0;background:white;color:#59665d;font-size:11px;height:28px;width:48px;z-index:2;border-radius:8px}
+.wf-design [data-name="Adjustment"]{visibility:hidden!important}
+.wf-temp-control{position:absolute;left:337px;top:314px;height:203px;width:36px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;z-index:25}
+.wf-temp-control button{border:0;background:#edf2ee;color:#203e2e;width:30px;height:30px;font-size:19px;line-height:1;border-radius:6px}
+.wf-temp-control input{writing-mode:vertical-lr;direction:ltr;accent-color:#248e48;width:18px;height:135px;margin:4px 0;cursor:pointer;touch-action:none}
+.wf-chat-cover{position:absolute;left:0;width:100%;background:#f5f7f5;z-index:22}
+.wf-chat-composer{position:absolute;left:24px;width:342px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:5px 7px 5px 16px;background:white;border:1px solid #117539;border-radius:999px;z-index:40;gap:8px}
+.wf-chat-composer input{flex:1;width:0;min-width:0;border:0;background:transparent;outline:none!important;box-shadow:none!important;color:#202d25;font-size:14px;padding:7px 2px;height:36px}
+.wf-chat-composer input::placeholder{color:#59665d}
+.wf-chat-composer button{flex:none;width:36px;height:36px;background:#228e48;color:white;border:0;border-radius:50%;font-size:25px;font-weight:500;line-height:1;display:grid;place-items:center}
+.wf-chat-register{position:absolute;z-index:33;left:24px;width:342px;background:transparent;border:0;color:#59665d;font-size:13px}
+.wf-chat-history{position:absolute;left:0;width:390px;background:#f5f7f5;z-index:34;padding:16px 24px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;scrollbar-width:thin}
+.wf-chat-msg{max-width:85%;width:max-content;padding:13px 15px;line-height:1.55;font-size:14px;border-radius:22px;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.wf-chat-msg.user{align-self:flex-end;background:#ddf6e3;color:#143f2d;border-bottom-right-radius:8px}
+.wf-chat-msg.assistant{align-self:flex-start;background:white;border:1px solid #e5ebe6;color:#202d25;border-bottom-left-radius:8px}
+.wf-design [data-name="팜이 메시지"],.wf-design [data-name="팜이 메시지"] [data-name="말풍선"]{width:max-content!important;max-width:342px!important;height:auto!important;min-height:48px!important;overflow:visible!important;padding:0!important;background:white!important;border-radius:24px!important}
+.wf-design [data-name="팜이 메시지"] p{padding:13px 14px!important;max-width:310px!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word}
+.wf-design [data-name="팜이 메시지"] [data-name="말풍선"]{border:0!important;min-height:0!important}
+.wf-design [data-name="말풍선"] p{white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word}
+
+/* Inline product decomposition is driven by normal page scrolling. */
+.wf-inline-model{position:absolute;left:0;top:1684px;width:390px;height:297px;z-index:9;pointer-events:none}
+.wf-inline-model .model-journey,.wf-inline-model .model-viewer,.wf-inline-model .model-stage{position:relative;top:auto;width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden}
+.wf-inline-model canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.wf-inline-model .model-loading,.wf-inline-model .model-error{display:none}
+.wf-inline-model .wf-inline-journey[data-ready="true"] canvas{pointer-events:auto}
+.wf-canvas:has(.wf-inline-journey[data-ready="true"] canvas[data-ready="true"]) [data-node-id="389:14511"]{visibility:hidden!important}
+.wf-floating-fami{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));width:58px;height:58px;padding:6px;background:radial-gradient(circle,#fff,#e8f4eb);border:2px solid white;border-radius:50%;z-index:52;box-shadow:0 6px 24px #143f2d25;animation:wf-fami-float 3s ease-in-out infinite;cursor:pointer}
+.wf-floating-fami img{width:100%;height:100%;object-fit:contain}
+.wf-floating-fami span{position:absolute;right:-3px;top:-3px;width:21px;height:21px;border-radius:50%;border:1px solid white;display:grid;place-items:center;background:#228e48;color:white;font-size:17px;line-height:1}
+@keyframes wf-fami-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.wf-floating-fami{animation:none}}
+.wf-floating-fami{animation:none}
+.wf-floating-fami img{animation:wf-fami-float 3s ease-in-out infinite}
+.wf-light-touch:focus:not(:focus-visible){outline:none!important}
+.wf-light-touch:focus-visible{outline:2px dashed #26884a;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){.wf-floating-fami img{animation:none}}
+.wf-canvas:is([data-view="389:12022"],[data-view="469:1799"]) .wf-design [data-name="알림 켜짐"],.wf-canvas:is([data-view="389:12022"],[data-view="469:1799"]) .wf-design [data-name="알림 꺼짐"]{visibility:hidden!important}
+.wf-light-touch:focus-visible{outline:none!important}
+.wf-light-control:has(.wf-light-touch:focus-visible) .wf-light-art circle{stroke:#e5f6e9;stroke-width:4}

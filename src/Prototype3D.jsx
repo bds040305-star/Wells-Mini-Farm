@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function Prototype3D() {
+export default function Prototype3D({inline=false}) {
   const canvas = useRef(null),
     stage = useRef(null),
     journey = useRef(null),
@@ -18,6 +18,7 @@ export default function Prototype3D() {
             canvas: canvas.current,
             stage: stage.current,
             journey: journey.current,
+            inline,
             onProgress: setProgress,
           });
           setReady(true);
@@ -40,7 +41,7 @@ export default function Prototype3D() {
   return (
     <div
       ref={journey}
-      className="model-journey"
+      className={inline?"model-journey wf-inline-journey":"model-journey"} data-ready={ready&&!error}
       aria-label="스크롤 3D 분해 체험"
     >
       <div className="model-viewer">
@@ -62,7 +63,7 @@ export default function Prototype3D() {
             </p>
           )}
         </div>
-        <div className="model-toolbar">
+        {!inline&&<div className="model-toolbar">
           <p id="model-help">
             스크롤하면 분해되고, 좌우로 드래그하면 회전해요.
           </p>
@@ -110,7 +111,7 @@ export default function Prototype3D() {
           <small>
             사진을 참고한 시연용 모델이며 실제 CAD 구조와 다를 수 있습니다.
           </small>
-        </div>
+        </div>}
       </div>
     </div>
   );
