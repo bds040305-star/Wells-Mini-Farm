@@ -17,7 +17,8 @@ export function updateForDestination(id,s){
  if(id==='468:1838')n.temperature=21;if(id==='468:1887')n.temperature=23;
  if(id==='469:1632')n.light=0;if(id==='469:1707')n.light=100;
  if(id==='469:1799')n.alerts=false;if(id==='389:12022')n.alerts=true;
- if(id==='389:14085'||id==='389:12821')n.water=true;
+ if(id==='389:14085'||id==='389:12821'){n.water=true;n.vars={...n.vars,'VariableID:214:76':true}}
+ if(id==='389:14162')n.vars={...n.vars,'VariableID:214:77':true};
  return n
 }
 export default registry;
