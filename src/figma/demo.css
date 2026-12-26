@@ -137,3 +137,11 @@
 .wf-design [data-node-id$="394:894"]{width:32px!important;min-width:32px!important;overflow:visible!important;padding:4px 8px!important;align-items:center!important}
 .wf-design [data-node-id$="394:893"],.wf-design [data-node-id$="394:2225"]{overflow:visible!important;white-space:nowrap!important;line-height:34px!important}
 .wf-design [data-node-id$="394:2226"],.wf-design [data-node-id$="394:2396"]{overflow:visible!important}
+
+/* The character and click target stay fixed; the surrounding disc gently expands and contracts. */
+.wf-floating-fami{isolation:isolate;overflow:visible!important;animation:none!important}
+.wf-floating-fami::before{inset:-2px;border:2px solid rgba(101,180,126,.72);background:rgba(213,243,223,.48);box-shadow:0 0 12px rgba(62,159,97,.24);transform-origin:50% 50%;animation:wf-fami-visible-ring 2s ease-in-out infinite!important;z-index:-1;pointer-events:none}
+@keyframes wf-fami-visible-ring{0%,100%{transform:scale(1);opacity:.96}50%{transform:scale(1.19);opacity:.78}}
+.wf-floating-fami img{animation:none!important;transform:none!important;position:relative;z-index:1}
+.wf-floating-fami span{position:absolute;display:grid;place-items:center;padding:0;box-sizing:border-box;font-size:0!important;line-height:0!important;z-index:2;transform:none!important}
+.wf-floating-fami span::before{content:"";display:block;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 10.5 8 5.5 13 10.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
