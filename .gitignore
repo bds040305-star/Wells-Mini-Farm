@@ -4,3 +4,8 @@
 .env.*.local
 .wrangler/
 worker-dist/
+
+# Generated dependencies and local build artifacts
+node_modules/
+dist/
+.DS_Store
