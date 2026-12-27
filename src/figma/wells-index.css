@@ -108,11 +108,12 @@
 .wf-design [data-node-id="691:3518"] .w-\[336px\]{width:336px}
 .wf-design [data-node-id="691:3518"] .w-\[68px\]{width:68px}
 .wf-design [data-node-id="691:3518"]{overflow:hidden}
-.wf-new-header-actions{display:flex;gap:8px;align-items:center}
-.wf-new-bell{width:44px;height:44px;border-radius:50%;background:#ffffff8c;border:1px solid #fffffff2;box-shadow:0 8px 24px #1c3b2e0f;display:grid;place-items:center;color:#14452b;backdrop-filter:blur(9px)}
-.wf-design [data-node-id="691:3779"]{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85)}
-.wf-design [data-node-id="691:3795"]{left:50%!important;transform:translateX(-50%);text-align:center}
-.wf-design [data-node-id="691:3794"]{background:rgba(20,69,43,.72);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(8px)}
+.wf-new-header-actions{display:flex;gap:14px;align-items:center}
+.wf-new-bell,.wf-design [data-node-id="691:3781"]{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid #fffffff2;box-shadow:0 8px 24px #1c3b2e14;display:grid;place-items:center;color:#14452b;backdrop-filter:blur(9px)}
+.wf-notification-dot{position:absolute;right:10px;top:10px;width:8px;height:8px;background:#0a793d;border-radius:50%;pointer-events:none}
+.wf-design [data-node-id="691:3779"]{background:transparent;border:0;backdrop-filter:none;filter:none;padding-left:16px;padding-right:5px;overflow:visible}
+.wf-design [data-node-id="691:3795"]{left:20px!important;transform:none;text-align:left}
+.wf-design [data-node-id="691:3794"]{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.48);backdrop-filter:blur(12px);box-shadow:inset 0 0 12px rgba(255,255,255,.04)}
 .wf-design [data-node-id="691:3791"]{background:rgba(245,253,247,.84)}
 .wf-design [data-node-id="691:3804"]{background:rgba(245,253,247,.80);backdrop-filter:blur(10px)}
 .wf-design [data-node-id="691:3806"]{color:#14452b}
@@ -136,5 +137,28 @@
 .wf-design [data-node-id="691:3760"] [data-name="청경채 이미지"]{width:106px;height:88px}
 .wf-design [data-node-id="691:3760"] img{left:0;top:0;width:100%;height:100%;object-fit:contain}
 .wf-design [data-node-id="691:3568"],.wf-design [data-node-id="691:3575"]{backdrop-filter:blur(9px);background-color:rgba(13,36,27,.24)}
-.wf-design [data-node-id="691:3794"]{background:rgba(20,69,43,.42)}
-.wf-design [data-node-id="691:3723"]:has([data-node-id="691:3727"][aria-pressed="true"]) [data-node-id="691:3732"]{left:188px}
+
+
+
+/* Latest product card from Figma 691:3722 (342 × 519). */
+.wf-design [data-node-id="691:3722"]{height:519px;gap:14px;padding-bottom:16px}
+.wf-design [data-node-id="691:3723"]{height:408px}
+.wf-product-detail-cta{display:flex;align-items:center;justify-content:center;flex:none;width:303px;height:49px;border-radius:24px;background:#009145;color:#fff}
+.wf-product-detail-cta p{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:16px;line-height:26px;letter-spacing:-.16px}
+.wf-design [data-node-id="691:3783"]{width:17px}
+.wf-design [data-node-id="691:3784"]{width:12px}
+/* Thumbnail mask and the selection indicator share the actual circle center. */
+.wf-canvas[data-view="389:15652"] .wf-veg-scroll button.sel::after{content:none}
+.wf-design [data-node-id="691:3740"],.wf-design [data-node-id="691:3763"],.wf-design [data-node-id="691:3774"]{clip-path:circle(44px at 44px 80px)}
+.wf-design [data-node-id="691:3748"]{clip-path:circle(44px at 55px 80px)}
+.wf-design [data-node-id="691:3759"]{clip-path:circle(44px at 55px 51px)}
+.wf-canvas[data-crop="상추"] [data-node-id="691:3739"]::after,
+.wf-canvas[data-crop="루콜라"] [data-node-id="691:3747"]::after,
+.wf-canvas[data-crop="청경채"] [data-node-id="691:3755"]::after,
+.wf-canvas[data-crop="적소렐"] [data-node-id="691:3762"]::after,
+.wf-canvas[data-crop="케일"] [data-node-id="691:3770"]::after{content:"";position:absolute;inset:-4px;border:2px solid #238c4a;border-radius:50%;pointer-events:none;z-index:3}
+.wf-canvas[data-crop="상추"] [data-node-id="691:3743"],
+.wf-canvas[data-crop="루콜라"] [data-node-id="691:3751"],
+.wf-canvas[data-crop="청경채"] [data-node-id="691:3757"],
+.wf-canvas[data-crop="적소렐"] [data-node-id="691:3766"],
+.wf-canvas[data-crop="케일"] [data-node-id="691:3772"]{color:#14452b;font-weight:700}

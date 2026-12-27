@@ -479,7 +479,7 @@ Your planet."
             <p className="leading-[38px]">작은 유리 정원</p>
           </div>
         </div>
-        <div className="border border-[#ffffffe0] border-solid content-stretch flex flex-col h-[456px] items-start overflow-clip px-[16px] py-[30px] relative rounded-[28px] shadow-[0px_5px_18px_0px_#214f460f] shrink-0 w-full" data-node-id="691:3722" style={{ backgroundImage: "linear-gradient(147.0305953942048deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Glass card">
+        <div className="border border-[#ffffffe0] border-solid content-stretch flex flex-col items-start overflow-clip px-[16px] py-[30px] relative rounded-[28px] shadow-[0px_5px_18px_0px_#214f460f] shrink-0 w-full" data-node-id="691:3722" style={{ backgroundImage: "linear-gradient(143.5628607787472deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Glass card">
           <div className="content-stretch flex flex-col gap-[14px] items-start relative shrink-0 w-full" data-node-id="691:3723">
             <div className="content-stretch flex gap-[8px] items-start overflow-clip relative shrink-0 w-[310px]" data-node-id="691:3724" data-name="타입 선택">
               <button className="bg-[var(--color-ui-deep-forest,#14452b)] content-stretch flex flex-col items-start overflow-clip py-[10px] relative rounded-[24px] shrink-0 w-[151px]" data-node-id="691:3725" data-name="Wide · 12구" type="button" data-native-action="true" aria-pressed={selectedProduct==="Wide"} onClick={()=>select("Wide")}> 
@@ -505,9 +505,9 @@ Your planet."
               <p className="leading-[26px] mb-0">{isSlim?"공간 활용이 중요할 땐 6구 슬림형.":"채소 소비가 많을 땐 12구 와이드형."}</p>
               <p className="leading-[26px]">{isSlim?"작은 공간에서도 신선한 채소를 키워보세요.":"우리 집 공간과 식습관에 맞춰 골라보세요."}</p>
             </div>
-            <p className="[word-break:break-word] absolute font-['Inter:Regular'] font-normal leading-[1.55] left-[199px] not-italic text-[22px] text-[color:var(--color-ui-dark-forest,#1b2a21)] text-left top-[314px] w-[26px]" data-node-id="691:3732">
-              ↗
-            </p>
+          </div>
+          <div className="wf-product-detail-cta" data-node-id="694:3995">
+            <p data-node-id="694:3994">자세히 보기</p>
           </div>
         </div>
       </div>
@@ -657,7 +657,7 @@ Your planet."
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img675De64DE5064298A98C8B292Dde51C51} />
         </div>
         <div className="wf-new-header-actions">
-          <div className="wf-new-bell" aria-hidden="true"><Bell size={20} strokeWidth={1.5}/></div>
+          <div className="wf-new-bell" aria-hidden="true"><Bell size={21} strokeWidth={1.8}/><span className="wf-notification-dot"/></div>
         <div className="backdrop-blur-[9px] bg-[#ffffff8c] border border-[#fffffff2] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[22px] shadow-[0px_8px_24px_0px_#1c3b2e0f] shrink-0 size-[44px]" data-node-id="691:3781" data-name="Menu / circle">
           <div className="content-stretch flex flex-col gap-[5px] items-start overflow-clip relative shrink-0" data-node-id="691:3782" data-name="Frame">
             <div className="bg-[var(--color\/leaf-900,#14452b)] h-[1.5px] relative rounded-[4px] shrink-0 w-[16px]" data-node-id="691:3783" data-name="Rectangle" />

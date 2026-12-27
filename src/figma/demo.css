@@ -48,7 +48,7 @@
 .wf-farm-actions button{display:grid;place-items:center;width:28px;height:36px}
 .wf-farm-actions img{width:27px;height:27px;object-fit:contain}
 .wf-farm-actions button:not(:first-child){opacity:.55}
-.wf-shell:has(.wf-fixed-farm){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.wf-shell:has(.wf-fixed-farm){padding-bottom:0}
 .wf-shell:has(.wf-fixed-farm) .wf-toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .wf-back-fallback{position:absolute;z-index:30;background:transparent;border:0;padding:0;pointer-events:auto}
 @media(max-width:350px){.wf-fixed-farm{padding-left:10px;padding-right:10px;gap:4px}.wf-farm-account{gap:6px}.wf-farm-avatar{width:34px;height:34px}.wf-farm-copy{font-size:10px}.wf-farm-copy>strong{font-size:13px;gap:3px}.wf-farm-status{font-size:10px}.wf-farm-actions{gap:4px}.wf-farm-actions button{width:24px}.wf-farm-actions img{width:23px;height:23px}}
