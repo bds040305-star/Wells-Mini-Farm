@@ -57,9 +57,15 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   const photoCard = model.getObjectByName("photocard");
   if (photoCard) photoCard.visible = false;
   canvas.dataset.photoCardTransparent = String(Boolean(photoCard && !photoCard.visible));
+  const ledMaterials = new Map();
   model.traverse((object) => {
     if (!object.isMesh) return;
     const materials = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      if (material.name === "warmled" && !ledMaterials.has(material)) {
+        ledMaterials.set(material, { color: material.color.clone(), intensity: material.emissiveIntensity });
+      }
+    }
     object.castShadow = materials.some((m) => !m.transparent);
     object.receiveShadow = true;
   });
@@ -114,6 +120,25 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   }
   canvas.dataset.model = "WellsMiniFarm.glb";
   const topPart = model.getObjectByName("top001") || model.getObjectByName("top.001");
+  // Four authored LED strips sit in the moving top cover. Illuminate the
+  // matching interior from the cover itself as the reader scrolls into view.
+  const growLights = [-1.1, 0, 1.1].map((x) => {
+    const light = new THREE.PointLight(0xffefc5, 0, 4, 2);
+    light.position.set(x, 2.68, .08);
+    (topPart || model).add(light);
+    return light;
+  });
+  const ledOffColor = new THREE.Color(0xf4eee0);
+  let lightAmount = inline ? 0 : 1;
+  let targetLightAmount = lightAmount;
+  function updateGrowLight(power) {
+    for (const [material, original] of ledMaterials) {
+      material.color.copy(ledOffColor).lerp(original.color, power);
+      material.emissiveIntensity = .015 + (original.intensity * 2.1 - .015) * power;
+    }
+    for (const light of growLights) light.intensity = 8.5 * power;
+    canvas.dataset.growLight = power.toFixed(3);
+  }
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
     new THREE.ShadowMaterial({ opacity: 0.12 }),
@@ -140,13 +165,15 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
     targetAmount = inline
       ? 1 - THREE.MathUtils.smoothstep(centerRatio, .48, .67)
       : THREE.MathUtils.clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
+    targetLightAmount = inline ? 1 - THREE.MathUtils.smoothstep(centerRatio, .66, .88) : 1;
     onProgress(targetAmount);
   }
   listen(window, "scroll", updateScroll);
   if(!inline)listen(journey,"wheel",e=>{targetAmount=THREE.MathUtils.clamp(targetAmount+e.deltaY/900,0,1);onProgress(targetAmount)});
   listen(window, "resize", updateScroll);
   updateScroll();
-  if (inline) amount = targetAmount;
+  if (inline) { amount = targetAmount; lightAmount = targetLightAmount; }
+  updateGrowLight(lightAmount);
   listen(canvas, "pointerdown", (e) => {
     drag = true;
     lastX = e.clientX;
@@ -222,6 +249,11 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
       ? targetAmount
       : amount + (targetAmount - amount) * (1 - Math.exp(-dt * (inline ? 9 : 7)));
     if (Math.abs(targetAmount - amount) < (inline ? 0.008 : 0.0001)) amount = targetAmount;
+    lightAmount = motionPreference.matches
+      ? targetLightAmount
+      : lightAmount + (targetLightAmount-lightAmount) * (1-Math.exp(-dt*6));
+    if(Math.abs(lightAmount-targetLightAmount)<.008)lightAmount=targetLightAmount;
+    updateGrowLight(lightAmount);
     pose(amount);
     positionCamera(amount);
     renderer.render(scene, camera);

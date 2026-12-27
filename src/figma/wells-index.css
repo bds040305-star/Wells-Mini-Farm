@@ -237,26 +237,27 @@
   }
 }
 
-/* Existing hero light ellipses drift slowly, independently of fixed content. */
+/* Hero light moves horizontally only. The opposing ellipses sweep across
+   the full hero width; text, logo and product remain fixed. */
 .wf-design [data-node-id="691:3521"],
 .wf-design [data-node-id="691:3522"],
 .wf-design [data-node-id="691:3523"],
-.wf-design [data-node-id="691:3524"]{pointer-events:none;will-change:translate,scale}
-.wf-design [data-node-id="691:3521"]{animation:wf-hero-light-drift-a 12s ease-in-out infinite}
-.wf-design [data-node-id="691:3522"]{animation:wf-hero-light-drift-b 16s ease-in-out infinite}
-.wf-design [data-node-id="691:3523"]{animation:wf-hero-light-drift-b 14s ease-in-out -5s infinite}
-.wf-design [data-node-id="691:3524"]{animation:wf-hero-light-drift-a 18s ease-in-out -8s infinite reverse}
+.wf-design [data-node-id="691:3524"]{pointer-events:none;will-change:translate}
+.wf-design [data-node-id="691:3521"]{animation:wf-hero-light-drift-a 9s ease-in-out infinite}
+.wf-design [data-node-id="691:3522"]{animation:wf-hero-light-drift-b 9s ease-in-out infinite}
+.wf-design [data-node-id="691:3523"]{animation:wf-hero-light-drift-c 12s ease-in-out -4s infinite}
+.wf-design [data-node-id="691:3524"]{animation:wf-hero-light-drift-c 14s ease-in-out -7s infinite reverse}
 @keyframes wf-hero-light-drift-a{
-  0%,100%{translate:0 0;scale:1}
-  25%{translate:88px 35px;scale:1.08}
-  50%{translate:38px 94px;scale:1.15}
-  75%{translate:-34px 45px;scale:1.04}
+  0%,100%{translate:0 0}
+  50%{translate:230px 0}
 }
 @keyframes wf-hero-light-drift-b{
-  0%,100%{translate:0 0;scale:1}
-  25%{translate:-58px 56px;scale:1.08}
-  50%{translate:38px 98px;scale:1.12}
-  75%{translate:67px 18px;scale:1.05}
+  0%,100%{translate:0 0}
+  50%{translate:-225px 0}
+}
+@keyframes wf-hero-light-drift-c{
+  0%,100%{translate:-70px 0}
+  50%{translate:100px 0}
 }
 @media(prefers-reduced-motion:reduce){
   .wf-design [data-node-id="691:3521"],
