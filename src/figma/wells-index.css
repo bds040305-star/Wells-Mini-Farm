@@ -190,3 +190,5 @@
 .wf-canvas[data-view="389:15652"] .wf-veg-scroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain;user-select:none;cursor:grab}
 .wf-canvas[data-view="389:15652"] .wf-veg-scroll button{cursor:grab}
 .wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"],.wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"] button{cursor:grabbing}
+/* Match the supplied Figma crop: the bok choy fans toward the right. */
+.wf-design [data-node-id="691:3760"] img{transform:rotate(32deg);transform-origin:50% 50%}
