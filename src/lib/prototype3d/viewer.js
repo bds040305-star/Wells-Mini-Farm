@@ -123,12 +123,29 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   // Four authored LED strips sit in the moving top cover. Illuminate the
   // matching interior from the cover itself as the reader scrolls into view.
   const growLights = [-1.1, 0, 1.1].map((x) => {
-    const light = new THREE.PointLight(0xffefc5, 0, 4, 2);
+    const light = new THREE.PointLight(0xffdc85, 0, 4, 2);
     light.position.set(x, 2.68, .08);
     (topPart || model).add(light);
     return light;
   });
+  // The inside wall panels pick up a gentle yellow tint from the LEDs.
+  // Clone just these three inner-facing materials; the casing stays white.
+  const innerSurfaces = [];
+  const innerPanelNames = new Set(["b001", "b002", "b003"]);
+  model.traverse((object) => {
+    if (!object.isMesh || !innerPanelNames.has(object.name.replace(/[._-]/g, ""))) return;
+    const clone = (material) => {
+      if (!material?.isMeshStandardMaterial) return material;
+      const copy = material.clone();
+      innerSurfaces.push({ material: copy, color: copy.color.clone() });
+      return copy;
+    };
+    object.material = Array.isArray(object.material) ? object.material.map(clone) : clone(object.material);
+  });
   const ledOffColor = new THREE.Color(0xf4eee0);
+  const surfaceWarm = new THREE.Color(0xffdd91);
+  const neutral = new THREE.Color(0xffffff);
+  const surfaceTint = new THREE.Color();
   let lightAmount = inline ? 0 : 1;
   let targetLightAmount = lightAmount;
   function updateGrowLight(power) {
@@ -136,8 +153,15 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
       material.color.copy(ledOffColor).lerp(original.color, power);
       material.emissiveIntensity = .015 + (original.intensity * 2.1 - .015) * power;
     }
-    for (const light of growLights) light.intensity = 8.5 * power;
+    for (const light of growLights) light.intensity = 13.5 * power;
+    surfaceTint.copy(neutral).lerp(surfaceWarm, .30 * power);
+    for (const { material, color } of innerSurfaces) {
+      material.color.copy(color).multiply(surfaceTint);
+      material.emissive.copy(surfaceWarm);
+      material.emissiveIntensity = .18 * power;
+    }
     canvas.dataset.growLight = power.toFixed(3);
+    canvas.dataset.warmPanelCount = String(innerSurfaces.length);
   }
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
