@@ -11,19 +11,21 @@ export default function Prototype3D({inline=false}) {
   useEffect(() => {
     let cancelled = false;
     import("./lib/prototype3d/viewer.js")
-      .then((module) => {
+      .then(async (module) => {
         if (cancelled) return;
         try {
-          viewer.current = module.mountViewer({
+          const loadedViewer = await module.mountViewer({
             canvas: canvas.current,
             stage: stage.current,
             journey: journey.current,
             inline,
             onProgress: setProgress,
           });
+          if (cancelled) { loadedViewer.dispose(); return; }
+          viewer.current = loadedViewer;
           setReady(true);
         } catch (e) {
-          setError(e.message);
+          if (!cancelled) setError(e.message);
         }
       })
       .catch(() => {
@@ -109,7 +111,7 @@ export default function Prototype3D({inline=false}) {
             <button disabled={!ready || !!error} aria-label="3D 모델 확대" onClick={() => viewer.current?.zoomBy(-1)}>+ 확대</button>
           </div>
           <small>
-            사진을 참고한 시연용 모델이며 실제 CAD 구조와 다를 수 있습니다.
+            제공된 제품 3D 모델로 구성한 분해 시연이며 실제 CAD 구조와 다를 수 있습니다.
           </small>
         </div>}
       </div>

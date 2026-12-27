@@ -1,6 +1,12 @@
-import * as THREE from "./vendor/three.module.js";
-// 写真の外形を参考にした部品別の簡易モデル。寸法は実測値ではありません。
-export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inline = false }) {
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import modelUrl from "./WellsMiniFarm.glb?url";
+
+// Use the supplied Blender-exported model and its authored Explode animation.
+export async function mountViewer({ canvas, stage, journey, onProgress = () => {}, inline = false }) {
+  const gltf = await new GLTFLoader().loadAsync(modelUrl);
+  const clip = gltf.animations.find((a) => a.name === "Explode");
+  if (!clip) throw new Error("제품 구조 분해 애니메이션을 찾지 못했습니다.");
   const controller = new AbortController();
   const listen = (target, event, fn) =>
     target.addEventListener(event, fn, { signal: controller.signal });
@@ -45,190 +51,75 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
   const root = new THREE.Group();
   root.rotation.set(0.08, -0.55, 0);
   scene.add(root);
-  const white = new THREE.MeshStandardMaterial({
-      color: 0xededeb,
-      metalness: 0.2,
-      roughness: 0.34,
-    }),
-    silver = new THREE.MeshStandardMaterial({
-      color: 0xa3adb0,
-      metalness: 0.65,
-      roughness: 0.32,
-    }),
-    dark = new THREE.MeshStandardMaterial({
-      color: 0x27343a,
-      metalness: 0.2,
-      roughness: 0.6,
-    }),
-    inside = new THREE.MeshStandardMaterial({
-      color: 0xd2d9d8,
-      metalness: 0.25,
-      roughness: 0.55,
-    }),
-    teal = new THREE.MeshStandardMaterial({
-      color: 0x006a7a,
-      metalness: 0.3,
-      roughness: 0.4,
-    }),
-    glass = new THREE.MeshPhysicalMaterial({
-      color: 0x9eafb3,
-      transparent: true,
-      opacity: 0.32,
-      metalness: 0.1,
-      roughness: 0.15,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
-  function box(w, h, d, mat = white, r = 0.07) {
-    r = Math.min(r, w / 3, h / 3, d / 3);
-    const s = new THREE.Shape();
-    s.moveTo(-w / 2 + r, -h / 2);
-    s.lineTo(w / 2 - r, -h / 2);
-    s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-    s.lineTo(w / 2, h / 2 - r);
-    s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
-    s.lineTo(-w / 2 + r, h / 2);
-    s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-    s.lineTo(-w / 2, -h / 2 + r);
-    s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-    const g = new THREE.ExtrudeGeometry(s, {
-      depth: d - 2 * r,
-      bevelEnabled: true,
-      bevelSize: r,
-      bevelThickness: r,
-      bevelSegments: 3,
-      steps: 1,
-      curveSegments: 8,
-    });
-    g.translate(0, 0, -d / 2 + r);
-    g.computeVertexNormals();
-    const m = new THREE.Mesh(g, mat);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    return m;
+  const model = gltf.scene;
+  model.traverse((object) => {
+    if (!object.isMesh) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    object.castShadow = materials.some((m) => !m.transparent);
+    object.receiveShadow = true;
+  });
+  const mixer = new THREE.AnimationMixer(model);
+  const action = mixer.clipAction(clip);
+  action.setLoop(THREE.LoopOnce, 1);
+  action.clampWhenFinished = true;
+  action.play();
+  action.paused = true;
+  const pose = (progress) => {
+    action.time = THREE.MathUtils.clamp(progress, 0, 1) * clip.duration;
+    mixer.update(0);
+    model.updateMatrixWorld(true);
+  };
+  // Fit the model without changing its authored proportions or part transforms.
+  pose(0);
+  const rawBounds = new THREE.Box3().setFromObject(model, true);
+  const center = rawBounds.getCenter(new THREE.Vector3());
+  const size = rawBounds.getSize(new THREE.Vector3());
+  const scale = 4.3 / Math.max(size.x, size.y, size.z);
+  model.scale.setScalar(scale);
+  model.position.copy(center).multiplyScalar(-scale);
+  model.updateMatrixWorld(true);
+  const assembledBounds = new THREE.Box3().setFromObject(model, true);
+  pose(1);
+  const explodedBounds = new THREE.Box3().setFromObject(model, true);
+  pose(0);
+  root.add(model);
+  const cameraBounds = new THREE.Box3();
+  const point = new THREE.Vector3();
+  const cameraTilt = .10;
+  const viewRotation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), cameraTilt);
+  const defaultZoom = inline ? 9 : 15;
+  const minZoom = inline ? 6 : 10;
+  const maxZoom = inline ? 15 : 24;
+  // Fit both the assembled and exploded positions, including rotated views.
+  function positionCamera(progress) {
+    const curve = progress * progress * (3 - 2 * progress);
+    cameraBounds.min.copy(assembledBounds.min).lerp(explodedBounds.min, curve);
+    cameraBounds.max.copy(assembledBounds.max).lerp(explodedBounds.max, curve);
+    const tangent = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    let distance = 0;
+    for (const x of [cameraBounds.min.x, cameraBounds.max.x])
+      for (const y of [cameraBounds.min.y, cameraBounds.max.y])
+        for (const z of [cameraBounds.min.z, cameraBounds.max.z]) {
+          point.set(x, y, z).applyQuaternion(root.quaternion).applyQuaternion(viewRotation);
+          distance = Math.max(distance, point.z + Math.abs(point.x) * 1.10 / (tangent * Math.max(camera.aspect, .1)), point.z + Math.abs(point.y) * 1.12 / tangent);
+        }
+    distance = Math.max(distance, 3) * zoom / defaultZoom;
+    camera.position.set(0, Math.sin(cameraTilt) * distance, Math.cos(cameraTilt) * distance);
+    camera.lookAt(0, 0, 0);
   }
-  function add(g, w, h, d, x, y, z, mat, r) {
-    const m = box(w, h, d, mat, r);
-    m.position.set(x, y, z);
-    g.add(m);
-    return m;
-  }
-  const parts = [];
-  function part(name, pos, delta) {
-    const g = new THREE.Group();
-    g.position.fromArray(pos);
-    root.add(g);
-    parts.push({
-      name,
-      g,
-      base: new THREE.Vector3(...pos),
-      delta: new THREE.Vector3(...delta),
-    });
-    return g;
-  }
-  // 中央フレーム: 奥が透けないよう内部背面・床・天井を別々に置く。
-  const body = part("본체 프레임", [0, 0, 0], [0, 0, 0]);
-  add(body, 3.35, 0.16, 2.25, 0, -1.35, 0, inside);
-  const lid = part("상부 커버", [0, 1.43, 0], [0, 1.15, 0]);
-  add(lid, 3.35, 0.16, 2.25, 0, 0, 0, white);
-  add(body, 2.98, 2.58, 0.09, 0, 0, -1.02, inside);
-  add(body, 0.1, 2.64, 2.2, -1.62, 0, 0, inside);
-  add(body, 0.1, 2.64, 2.2, 1.62, 0, 0, inside);
-  for (const x of [-1.38, 1.38])
-    add(body, 0.36, 0.23, 0.46, x, -1.57, 0.5, dark);
-  const top = part("디스플레이 / 버튼", [0, 1.2, 1.18], [0, 1.05, 0.15]);
-  add(top, 3.2, 0.43, 0.22, 0, 0, 0, white);
-  add(top, 1.25, 0.18, 0.025, 0.2, 0, 0.125, dark, 0.02);
-  for (let i = 0; i < 4; i++)
-    add(top, 0.09, 0.06, 0.02, -0.23 + i * 0.24, 0, 0.147, teal, 0.01);
-  const door = part("전면 도어", [0, -0.02, 1.25], [-1.12, 0.15, 1.85]);
-  add(door, 3.22, 0.16, 0.16, 0, 1.01, 0);
-  add(door, 3.22, 0.16, 0.16, 0, -1.01, 0);
-  add(door, 0.16, 2.0, 0.16, -1.53, 0, 0);
-  add(door, 0.16, 2.0, 0.16, 1.53, 0, 0);
-  add(door, 2.91, 1.83, 0.04, 0, 0, 0, glass, 0.01);
-  add(door, 2.18, 0.075, 0.1, 0, -0.84, 0.14, silver, 0.02);
-  const tank = part("저수조", [0, -1.24, 1.23], [0, -0.65, 1.85]);
-  add(tank, 3.16, 0.36, 0.45, 0, 0, 0);
-  add(tank, 1.04, 0.055, 0.03, 0, 0, 0.25, silver, 0.01);
-  const base = part("포트 베이스", [0, -1.13, 0.25], [0, -0.32, 0.45]);
-  add(base, 2.76, 0.12, 1.3, 0, 0, 0, inside);
-  for (const x of [-0.72, 0.72]) {
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.35, 0.045, 12, 48),
-      silver,
-    );
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(x, 0.09, 0);
-    base.add(ring);
-  }
-  // Actual supplied lettuce cutout, placed on crossed transparent leaf planes.
-  const lettuceTexture = new THREE.TextureLoader().load(import.meta.env.BASE_URL + "wells-figma/30815e477a9e1247.png");
-  lettuceTexture.colorSpace = THREE.SRGBColorSpace;
-  lettuceTexture.anisotropy = 4;
-  const lettuceMaterial = new THREE.MeshStandardMaterial({map:lettuceTexture, transparent:true, alphaTest:0.20, side:THREE.DoubleSide, roughness:0.93, depthWrite:true});
-  const seedCupMaterial = new THREE.MeshStandardMaterial({color:0x857e58,roughness:0.94});
-  for(const [ix,x] of [-0.87,0,0.87].entries()) for(const [iz,z] of [-0.33,0.33].entries()) {
-    const plant=new THREE.Group();
-    const cup=new THREE.Mesh(new THREE.CylinderGeometry(.16,.12,.09,20),seedCupMaterial);cup.position.y=.08;plant.add(cup);
-    const plantSize=.92+(ix+iz)%3*.06;
-    for(const angle of [0,Math.PI/2,Math.PI/4]) {
-      const leaf=new THREE.Mesh(new THREE.PlaneGeometry(plantSize,plantSize*1.12),lettuceMaterial);
-      leaf.position.y=.53;leaf.rotation.y=angle+ix*.22+iz*.15;leaf.castShadow=true;plant.add(leaf);
-    }
-    plant.position.set(x,.04,z);base.add(plant);
-  }
-  const back = part("뒷면 커버", [0, 0, -1.2], [0, 0.15, -2.05]);
-  add(back, 3.3, 2.94, 0.2, 0, 0, 0);
-  add(back, 2.36, 1.96, 0.2, 0, -0.14, -0.19, white);
-  const filter = part("먼지 필터", [0, -0.04, -1.58], [0, 0.1, -3.05]);
-  add(filter, 1.05, 1.03, 0.12, 0, 0, 0, inside);
-  for (const x of [-0.49, 0.49])
-    add(filter, 0.07, 1.02, 0.08, x, 0, -0.08, white);
-  for (let i = 0; i < 17; i++)
-    add(filter, 0.86, 0.021, 0.06, 0, -0.43 + i * 0.054, -0.08, silver, 0.006);
-  add(filter, 0.06, 0.94, 0.08, 0, 0, -0.1, white, 0.01);
-  for (const side of [-1, 1]) {
-    const panel = part(
-      side < 0 ? "왼쪽 패널" : "오른쪽 패널 / 환풍구",
-      [side * 1.76, 0, 0],
-      [side * 1.75, 0, 0],
-    );
-    add(panel, 0.2, 2.96, 2.34, 0, 0, 0, white);
-    for (let row = 0; row < 30; row++) {
-      for (let col = 0; col < 8; col++) {
-        add(
-          panel,
-          0.035,
-          0.025,
-          0.14,
-          side * 0.12,
-          -1.12 + row * 0.067,
-          -0.84 + col * 0.245,
-          dark,
-          0.005,
-        );
-      }
-    }
-    const handle = part(
-      side < 0 ? "왼쪽 손잡이" : "손잡이",
-      [side * 1.88, 1.12, -0.03],
-      [side * 2.35, 0.42, 0],
-    );
-    add(handle, 0.09, 0.27, 0.72, 0, 0, 0, dark);
-    add(handle, 0.05, 0.1, 0.58, side * 0.04, 0.07, 0, silver, 0.02);
-  }
+  canvas.dataset.model = "WellsMiniFarm.glb";
+  const topPart = model.getObjectByName("top001") || model.getObjectByName("top.001");
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
     new THREE.ShadowMaterial({ opacity: 0.12 }),
   );
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -3;
+  floor.position.y = Math.min(assembledBounds.min.y, explodedBounds.min.y) - .12;
   floor.receiveShadow = true;
   scene.add(floor);
   let amount = 0,
     targetAmount = 0,
-    zoom = inline ? 9 : 15,
+    zoom = defaultZoom,
     drag = false,
     lastX = 0,
     lastY = 0,
@@ -289,8 +180,8 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       if (e.key === "ArrowRight") angleY += 0.15;
       if (e.key === "ArrowUp") angleX -= 0.1;
       if (e.key === "ArrowDown") angleX += 0.1;
-      if (e.key === "+" || e.key === "=") zoom = Math.max(10, zoom - 1);
-      if (e.key === "-") zoom = Math.min(24, zoom + 1);
+      if (e.key === "+" || e.key === "=") zoom = Math.max(minZoom, zoom - 1);
+      if (e.key === "-") zoom = Math.min(maxZoom, zoom + 1);
       angleX = THREE.MathUtils.clamp(angleX, -0.6, 0.65);
       root.rotation.set(angleX, angleY, 0);
       resize();
@@ -301,7 +192,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = inline ? zoom : w < 600 ? zoom * 1.5 : zoom;
+    positionCamera(amount);
     camera.updateProjectionMatrix();
   }
   const resizeObserver = new ResizeObserver(resize);
@@ -323,16 +214,12 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       ? targetAmount
       : amount + (targetAmount - amount) * (1 - Math.exp(-dt * 7));
     if (Math.abs(targetAmount - amount) < 0.0001) amount = targetAmount;
-    const delayed = THREE.MathUtils.clamp((amount - 0.03) / (1 - 0.03), 0, 1);
-    for (const p of parts) {
-      p.g.position.copy(p.base).addScaledVector(p.delta, delayed);
-    }
-    camera.position.z =
-      inline ? zoom * (1 + delayed * .43) : stage.clientWidth < 600
-        ? zoom * (1.5 + delayed * 0.65)
-        : zoom * (1 + delayed * 0.15);
+    pose(amount);
+    positionCamera(amount);
     renderer.render(scene, camera);
     canvas.dataset.progress = amount.toFixed(3);
+    canvas.dataset.animationTime = action.time.toFixed(3);
+    if (topPart) canvas.dataset.topOffset = topPart.position.y.toFixed(3);
     canvas.dataset.zoom = String(zoom);
     canvas.dataset.rotation = `${angleX.toFixed(3)},${angleY.toFixed(3)}`;
     canvas.dataset.ready = "true";
@@ -344,7 +231,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       onProgress(targetAmount);
     },
     zoomBy(direction) {
-      zoom = THREE.MathUtils.clamp(zoom + direction, 10, 24);
+      zoom = THREE.MathUtils.clamp(zoom + direction, minZoom, maxZoom);
       resize();
       return zoom;
     },
@@ -359,7 +246,7 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       targetAmount = 0;
       angleX = 0.08;
       angleY = -0.55;
-      zoom = 15;
+      zoom = defaultZoom;
       root.rotation.set(angleX, angleY, 0);
       onProgress(0);
       resize();
@@ -369,8 +256,10 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
       cancelAnimationFrame(raf);
       controller.abort();
       resizeObserver.disconnect();
+      mixer.stopAllAction();
+      mixer.uncacheRoot(model);
       const geometries = new Set(),
-        materials = new Set();
+        materials = new Set(), textures = new Set();
       scene.traverse((o) => {
         if (o.geometry) geometries.add(o.geometry);
         if (o.material)
@@ -379,8 +268,11 @@ export function mountViewer({ canvas, stage, journey, onProgress = () => {}, inl
           );
       });
       geometries.forEach((g) => g.dispose());
-      materials.forEach((m) => m.dispose());
-      lettuceTexture.dispose();
+      materials.forEach((m) => {
+        for (const value of Object.values(m)) if (value?.isTexture) textures.add(value);
+        m.dispose();
+      });
+      textures.forEach((texture) => texture.dispose());
       renderer.dispose();
       renderer.forceContextLoss();
     },
