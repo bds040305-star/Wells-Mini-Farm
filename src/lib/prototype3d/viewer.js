@@ -128,8 +128,12 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   // Keep the supplied model driven by the host page's scroll rather than an iframe.
   function updateScroll() {
     const rect = journey.getBoundingClientRect();
+    // Inline: approach the exploded product from below, and finish assembling
+    // when its center reaches the upper half of the viewport. The full viewer
+    // keeps its existing progress direction and slider behavior.
+    const center = rect.top + rect.height / 2;
     targetAmount = THREE.MathUtils.clamp(
-      inline ? (innerHeight * .84 - rect.top) / Math.max(1, innerHeight * .54) : -rect.top / Math.max(1, rect.height - innerHeight),
+      inline ? (center - innerHeight * .60) / Math.max(1, innerHeight * .34) : -rect.top / Math.max(1, rect.height - innerHeight),
       0,
       1,
     );
@@ -139,6 +143,7 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   if(!inline)listen(journey,"wheel",e=>{targetAmount=THREE.MathUtils.clamp(targetAmount+e.deltaY/900,0,1);onProgress(targetAmount)});
   listen(window, "resize", updateScroll);
   updateScroll();
+  if (inline) amount = targetAmount;
   listen(canvas, "pointerdown", (e) => {
     drag = true;
     lastX = e.clientX;
@@ -208,12 +213,12 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
       last = now;
       return;
     }
-    const dt = Math.min(0.06, (now - last) / 1000);
+    const dt = Math.min(inline ? 0.12 : 0.06, (now - last) / 1000);
     last = now;
     amount = motionPreference.matches
       ? targetAmount
-      : amount + (targetAmount - amount) * (1 - Math.exp(-dt * 7));
-    if (Math.abs(targetAmount - amount) < 0.0001) amount = targetAmount;
+      : amount + (targetAmount - amount) * (1 - Math.exp(-dt * (inline ? 14 : 7)));
+    if (Math.abs(targetAmount - amount) < (inline ? 0.008 : 0.0001)) amount = targetAmount;
     pose(amount);
     positionCamera(amount);
     renderer.render(scene, camera);
