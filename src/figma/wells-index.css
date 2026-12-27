@@ -207,3 +207,16 @@
 .wf-design .wf-guide-explanation[data-align="left"]{left:24px;transform:none;text-align:left}
 .wf-design .wf-guide-explanation[data-align="right"]{right:24px;left:auto;transform:none;text-align:right}
 .wf-design .wf-guide-description{white-space:normal;word-break:keep-all;overflow-wrap:normal}
+
+/* Center the complete guide vertically between the surrounding home sections. */
+.wf-design [data-node-id="691:3654"],
+.wf-design [data-node-id="691:3631"],
+.wf-design [data-node-id="691:3650"],
+.wf-design [data-node-id="691:3651"],
+.wf-design [data-node-id="691:3652"],
+.wf-design [data-node-id="691:3653"],
+.wf-design [data-node-id="691:3776"],
+.wf-design [data-node-id="691:3777"],
+.wf-design [data-node-id="691:3778"],
+.wf-design .wf-guide-icon,
+.wf-design .wf-guide-explanation{translate:0 -20px}
