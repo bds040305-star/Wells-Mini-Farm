@@ -148,3 +148,7 @@
 
 /* Keep rental validation next to its action, without moving the form or overlaying the button. */
 .wf-rental-validation{position:absolute;left:24px;top:684px;width:342px;height:23px;display:flex;align-items:center;margin:0;font-size:12px;line-height:16px;font-weight:500;color:#a53629;word-break:keep-all;pointer-events:none;z-index:28}
+
+/* Center only the product-structure CTA label; preserve the original right arrow. */
+.wf-design [data-node-id="389:15834"]{justify-content:flex-end!important}
+.wf-design [data-node-id="389:15835"]{position:absolute!important;left:calc(50% - 2.5px)!important;top:50%!important;transform:translate(-50%,-50%)!important;text-align:center!important}
