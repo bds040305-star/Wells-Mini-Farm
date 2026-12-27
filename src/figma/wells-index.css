@@ -152,11 +152,22 @@
 .wf-design [data-node-id="691:3740"],.wf-design [data-node-id="691:3763"],.wf-design [data-node-id="691:3774"]{clip-path:circle(44px at 44px 80px)}
 .wf-design [data-node-id="691:3748"]{clip-path:circle(44px at 55px 80px)}
 .wf-design [data-node-id="691:3759"]{clip-path:circle(44px at 55px 51px)}
-.wf-canvas[data-crop="상추"] [data-node-id="691:3739"]::after,
-.wf-canvas[data-crop="루콜라"] [data-node-id="691:3747"]::after,
-.wf-canvas[data-crop="청경채"] [data-node-id="691:3755"]::after,
-.wf-canvas[data-crop="적소렐"] [data-node-id="691:3762"]::after,
-.wf-canvas[data-crop="케일"] [data-node-id="691:3770"]::after{content:"";position:absolute;inset:-4px;border:2px solid #238c4a;border-radius:50%;pointer-events:none;z-index:3}
+/* The photo and its circular plate scale around the same center. */
+.wf-design [data-name="채소 원형 배경"]{border-radius:50%;transform:scale(.87);transform-origin:50% 50%;transition:transform .3s ease,box-shadow .3s ease}
+.wf-design [data-node-id="691:3740"],.wf-design [data-node-id="691:3763"],.wf-design [data-node-id="691:3774"]{transform:scale(.87);transform-origin:44px 80px;transition:transform .3s ease}
+.wf-design [data-node-id="691:3748"]{transform:scale(.87);transform-origin:55px 80px;transition:transform .3s ease}
+.wf-design [data-node-id="691:3759"]{transform:scale(.87);transform-origin:55px 51px;transition:transform .3s ease}
+.wf-canvas[data-crop="상추"] [data-node-id="691:3739"],
+.wf-canvas[data-crop="루콜라"] [data-node-id="691:3747"],
+.wf-canvas[data-crop="청경채"] [data-node-id="691:3755"],
+.wf-canvas[data-crop="적소렐"] [data-node-id="691:3762"],
+.wf-canvas[data-crop="케일"] [data-node-id="691:3770"]{transform:scale(1.08);box-shadow:0 0 13px 4px rgba(64,207,119,.35),0 0 24px 10px rgba(64,207,119,.17)}
+.wf-canvas[data-crop="상추"] [data-node-id="691:3740"],
+.wf-canvas[data-crop="루콜라"] [data-node-id="691:3748"],
+.wf-canvas[data-crop="청경채"] [data-node-id="691:3759"],
+.wf-canvas[data-crop="적소렐"] [data-node-id="691:3763"],
+.wf-canvas[data-crop="케일"] [data-node-id="691:3774"]{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.wf-design [data-name="채소 원형 배경"],.wf-design [data-name="채소 · 하단 원형 클리핑"]{transition:none}}
 .wf-canvas[data-crop="상추"] [data-node-id="691:3743"],
 .wf-canvas[data-crop="루콜라"] [data-node-id="691:3751"],
 .wf-canvas[data-crop="청경채"] [data-node-id="691:3757"],
