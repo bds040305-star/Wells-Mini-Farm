@@ -57,11 +57,11 @@ const imgIcon2 = `${assetPathPrefix}/0000c676ed5a75f0.svg`;
 const img8 = `${assetPathPrefix}/31c8c89b53be0f3c.svg`;
 
 const controlGuide=[
-  {name:"전원 버튼",title:"전원버튼(LED점등)",description:"전원을 켜고 LED 점등 상태를 확인해요.",center:65,icon:imgIconPower},
-  {name:"재배 모드",title:"재배 모드 선택",description:"채소에 맞는 재배 모드를 선택해요.",center:130,icon:assetPathPrefix+"/home-control-mode-active.svg"},
-  {name:"조명 버튼",title:"조명 조절",description:"LED 조명의 밝기를 조절해요.",center:196,icon:assetPathPrefix+"/home-control-light-active.svg"},
-  {name:"잠금 버튼",title:"잠금 설정",description:"실수로 버튼을 누르지 않도록 잠가요.",center:260,icon:assetPathPrefix+"/home-control-lock-active.svg"},
-  {name:"타이머 버튼",title:"타이머 설정",description:"생활 리듬에 맞춰 시간을 설정해요.",center:327,icon:assetPathPrefix+"/home-control-timer-active.svg"}
+  {name:"전원 버튼",title:"전원버튼(LED점등)",center:65,icon:imgIconPower},
+  {name:"재배 모드",title:"재배 모드 선택",center:130,icon:assetPathPrefix+"/home-control-mode-active.svg"},
+  {name:"조명 버튼",title:"조명 조절",center:196,icon:assetPathPrefix+"/home-control-light-active.svg"},
+  {name:"잠금 버튼",title:"잠금 설정",center:260,icon:assetPathPrefix+"/home-control-lock-active.svg"},
+  {name:"타이머 버튼",title:"타이머 설정",center:327,icon:assetPathPrefix+"/home-control-timer-active.svg"}
 ];
 export default function WellsIndexNew() {
   const [selectedGuide,setSelectedGuide]=useState(0);
@@ -312,7 +312,7 @@ Your planet."
         </div>
       </div>
       <div className="wf-guide-explanation" data-align={selectedGuide===0?"left":selectedGuide===4?"right":"center"} data-node-id="691:3630" role="status" aria-live="polite" style={selectedGuide>0&&selectedGuide<4?{left:guide.center}:undefined}>
-        <p className="wf-guide-title">{guide.title}</p><p className="wf-guide-description">{guide.description}</p>
+        <p className="wf-guide-title">{guide.title}</p>
       </div>
       <div className="absolute border border-[#ffffffe0] border-solid h-[69px] left-[24px] rounded-[23px] shadow-[0px_5px_18px_0px_#214f460f] top-[3531px] w-[342px]" data-node-id="691:3631" style={{ backgroundImage: "linear-gradient(174.39432913879722deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} />
       {controlGuide.map((item,i)=><button key={item.name} type="button" data-native-action="true" className="wf-guide-icon" data-node-id={["691:3632","691:3635","691:3638","691:3641","691:3646"][i]} aria-pressed={selectedGuide===i} aria-label={item.name+" 설명"} onClick={()=>setSelectedGuide(i)} style={{left:item.center-30}}><img alt="" src={item.icon}/></button>)}
