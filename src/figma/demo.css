@@ -91,7 +91,7 @@
 .wf-design [data-name="말풍선"] p{white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word}
 
 /* Inline product decomposition is driven by normal page scrolling. */
-.wf-inline-model{position:absolute;left:0;top:1684px;width:390px;height:297px;z-index:9;pointer-events:none}
+.wf-inline-model{position:absolute;left:0;top:1680px;width:390px;height:297px;z-index:9;pointer-events:none}
 .wf-inline-model .model-journey,.wf-inline-model .model-viewer,.wf-inline-model .model-stage{position:relative;top:auto;width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden}
 .wf-inline-model canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 .wf-inline-model .model-loading,.wf-inline-model .model-error{display:none}

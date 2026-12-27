@@ -1,3 +1,5 @@
+import WellsIndexNew from "./WellsIndexNew";
+import "./wells-index.css";
 import React from "react";
 import ProductVariant from "./ProductVariant";
 // Wells design components: native editable JSX from the corresponding Figma screens.
@@ -1146,4 +1148,4 @@ function Component() {
 return Component;
 })();
 
-export const screens = {"389:15652":S389_15652,"389:13226":S389_13226,"389:13269":S389_13269};
+export const screens = {"389:15652":WellsIndexNew,"389:13226":S389_13226,"389:13269":S389_13269};
