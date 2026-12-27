@@ -472,7 +472,7 @@ Your planet."
           이 채소 키워보기
         </p>
       </div>
-      <div className="absolute content-stretch flex flex-col gap-[24px] items-start left-[24px] top-[944px] w-[342px]" data-node-id="691:3719">
+      <div className="absolute content-stretch flex flex-col gap-[24px] items-start left-[24px] w-[342px] wf-product-intro" data-node-id="691:3719">
         <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="691:3720" data-name="소개">
           <div className="[word-break:break-word] font-['Noto_Sans_KR:Bold'] font-bold leading-[0] relative shrink-0 text-[#202d25] text-[32px] text-center tracking-[3%] w-[342px]" data-node-id="691:3721">
             <p className="leading-[38px] mb-0">집 안에 들이는</p>
@@ -684,22 +684,6 @@ Your planet."
         <p className="absolute font-['Inter:Regular'] left-[300px] not-italic text-[22px] top-[11px]" data-node-id="691:3796">
           ↗
         </p>
-      </div>
-      <div className="absolute contents left-[calc(25%+61.5px)] top-[850px]" data-node-id="691:3797">
-        <div className="absolute h-[74px] left-[calc(75%+13.5px)] top-[883px] w-[68px]" data-node-id="691:3798" data-name="b3b7319f-2c9c-414b-904b-ac8e1c6adb84 1">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgB3B7319F2C9C414B904BAc8E1C6Adb841} />
-        </div>
-        <div className="absolute content-stretch flex gap-[10px] h-[50px] items-start left-[calc(25%+61.5px)] p-[10px] top-[850px] w-[151px]" data-node-id="691:3799">
-          <div className="absolute h-[50px] left-0 top-0 w-[151px]" data-node-id="691:3800" data-name="Union">
-            <div className="absolute inset-[-28%_-9.27%]">
-              <img alt="" className="block max-w-none size-full" src={imgUnion} />
-            </div>
-          </div>
-          <div className="[word-break:break-word] absolute font-['Noto_Sans_KR:Regular'] font-normal leading-[0] left-[7px] text-[10px] text-black top-[8px] tracking-[-2%] whitespace-nowrap" data-node-id="691:3803">
-            <p className="leading-[14px] mb-0">안녕하세요 팜이에요!</p>
-            <p className="leading-[14px]">궁금한 게 있으시면 말씀해 주세요!</p>
-          </div>
-        </div>
       </div>
       <div className="[word-break:break-word] absolute bg-[#ffffff2e] content-stretch flex flex-col gap-[3px] h-[65px] items-start left-[21px] overflow-clip p-[16px] rounded-[12px] top-[575px] tracking-[-1%] w-[118px]" data-node-id="691:3804" style={{ "--motion-design-transform": "initial", "--motion-design-transform-inverse": "initial", "--motion-layout-transform": "translate(0px)" } as React.CSSProperties} data-name="Glass / Water">
         <p className="font-['Noto_Sans_KR:Regular'] font-normal leading-[14px] relative shrink-0 text-[#202d25] text-[11px] whitespace-nowrap" data-node-id="691:3805">

@@ -166,3 +166,7 @@
 /* End the sharp landscape 32px beneath the structure CTA, preserving its crop above. */
 .wf-design .wf-hero-landscape{height:560px;overflow:hidden;filter:none}
 .wf-design .wf-hero-landscape img{height:622px;filter:none}
+
+/* The fixed chat badge remains; remove the duplicate inline mascot and close its gap. */
+.wf-design .wf-product-intro{top:880px}
+.wf-design [data-node-id="691:3520"]{top:880px!important;height:1797px!important}
