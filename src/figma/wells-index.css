@@ -201,3 +201,9 @@
 .wf-design .wf-guide-explanation{position:absolute;top:3631px;transform:translateX(-50%);text-align:center;width:202px;max-width:100%;color:#228b38;font-size:12px;line-height:17px}
 .wf-guide-title{font-weight:600}
 .wf-guide-description{font-weight:400;color:#59665d;margin-top:4px!important;word-break:keep-all}
+
+/* Align both lines consistently to the active guide edge. */
+.wf-design .wf-guide-explanation{width:170px;text-align:center;white-space:normal}
+.wf-design .wf-guide-explanation[data-align="left"]{left:24px;transform:none;text-align:left}
+.wf-design .wf-guide-explanation[data-align="right"]{right:24px;left:auto;transform:none;text-align:right}
+.wf-design .wf-guide-description{white-space:normal;word-break:keep-all;overflow-wrap:normal}

@@ -311,7 +311,7 @@ Your planet."
           <p className="leading-[22px]">경험해 보세요.</p>
         </div>
       </div>
-      <div className="wf-guide-explanation" data-node-id="691:3630" role="status" aria-live="polite" style={{left:Math.min(286,Math.max(104,guide.center))}}>
+      <div className="wf-guide-explanation" data-align={selectedGuide===0?"left":selectedGuide===4?"right":"center"} data-node-id="691:3630" role="status" aria-live="polite" style={selectedGuide>0&&selectedGuide<4?{left:guide.center}:undefined}>
         <p className="wf-guide-title">{guide.title}</p><p className="wf-guide-description">{guide.description}</p>
       </div>
       <div className="absolute border border-[#ffffffe0] border-solid h-[69px] left-[24px] rounded-[23px] shadow-[0px_5px_18px_0px_#214f460f] top-[3531px] w-[342px]" data-node-id="691:3631" style={{ backgroundImage: "linear-gradient(174.39432913879722deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} />

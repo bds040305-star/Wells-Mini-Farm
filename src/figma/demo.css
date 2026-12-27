@@ -158,3 +158,6 @@
 .wf-shell:has(.wf-farm-sticky-track){position:relative}
 .wf-farm-sticky-track{position:absolute;top:0;left:50%;transform:translateX(-50%);max-width:100%;pointer-events:none;z-index:50}
 .wf-farm-sticky-track .wf-fixed-farm{position:sticky;top:calc(100dvh - 72px - env(safe-area-inset-bottom));left:auto;bottom:auto;transform:none;width:100%;pointer-events:auto}
+
+/* Retired carousel arrows must never reappear, including legacy cached markup. */
+.wf-veg-arrow{display:none!important}
