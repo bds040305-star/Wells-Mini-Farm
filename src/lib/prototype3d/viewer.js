@@ -146,8 +146,8 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   const surfaceWarm = new THREE.Color(0xffdd91);
   const neutral = new THREE.Color(0xffffff);
   const surfaceTint = new THREE.Color();
-  let lightAmount = inline ? 0 : 1;
-  let targetLightAmount = lightAmount;
+  // Match LED intensity to the actual rendered opening, not a separate scroll threshold.
+  const lightForProgress = (progress) => inline ? THREE.MathUtils.smoothstep(progress, 0, .40) : 1;
   function updateGrowLight(power) {
     for (const [material, original] of ledMaterials) {
       material.color.copy(ledOffColor).lerp(original.color, power);
@@ -189,15 +189,14 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
     targetAmount = inline
       ? 1 - THREE.MathUtils.smoothstep(centerRatio, .48, .67)
       : THREE.MathUtils.clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
-    targetLightAmount = inline ? 1 - THREE.MathUtils.smoothstep(centerRatio, .66, .88) : 1;
     onProgress(targetAmount);
   }
   listen(window, "scroll", updateScroll);
   if(!inline)listen(journey,"wheel",e=>{targetAmount=THREE.MathUtils.clamp(targetAmount+e.deltaY/900,0,1);onProgress(targetAmount)});
   listen(window, "resize", updateScroll);
   updateScroll();
-  if (inline) { amount = targetAmount; lightAmount = targetLightAmount; }
-  updateGrowLight(lightAmount);
+  if (inline) amount = targetAmount;
+  updateGrowLight(lightForProgress(amount));
   listen(canvas, "pointerdown", (e) => {
     drag = true;
     lastX = e.clientX;
@@ -273,11 +272,7 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
       ? targetAmount
       : amount + (targetAmount - amount) * (1 - Math.exp(-dt * (inline ? 9 : 7)));
     if (Math.abs(targetAmount - amount) < (inline ? 0.008 : 0.0001)) amount = targetAmount;
-    lightAmount = motionPreference.matches
-      ? targetLightAmount
-      : lightAmount + (targetLightAmount-lightAmount) * (1-Math.exp(-dt*6));
-    if(Math.abs(lightAmount-targetLightAmount)<.008)lightAmount=targetLightAmount;
-    updateGrowLight(lightAmount);
+    updateGrowLight(lightForProgress(amount));
     pose(amount);
     positionCamera(amount);
     renderer.render(scene, camera);
