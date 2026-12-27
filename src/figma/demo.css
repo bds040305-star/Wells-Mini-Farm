@@ -152,3 +152,9 @@
 /* Center only the product-structure CTA label; preserve the original right arrow. */
 .wf-design [data-node-id="389:15834"]{justify-content:flex-end!important}
 .wf-design [data-node-id="389:15835"]{position:absolute!important;left:calc(50% - 2.5px)!important;top:50%!important;transform:translate(-50%,-50%)!important;text-align:center!important}
+
+/* The native sticky track ends at the exact start of the footer; the bar docks
+   there instead of being hidden or moved by a scroll-event handler. */
+.wf-shell:has(.wf-farm-sticky-track){position:relative}
+.wf-farm-sticky-track{position:absolute;top:0;left:50%;transform:translateX(-50%);max-width:100%;pointer-events:none;z-index:50}
+.wf-farm-sticky-track .wf-fixed-farm{position:sticky;top:calc(100dvh - 72px - env(safe-area-inset-bottom));left:auto;bottom:auto;transform:none;width:100%;pointer-events:auto}

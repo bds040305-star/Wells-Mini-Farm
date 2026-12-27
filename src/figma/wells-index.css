@@ -185,3 +185,8 @@
 /* Reserve enough closing-section clearance for the fixed 72px farm bar. */
 .wf-design .wf-closing-background{height:1129px}
 .wf-design .wf-main-footer{top:4512px}
+
+/* Horizontal crop list: mouse drag and native touch swipe without changing selection on drag. */
+.wf-canvas[data-view="389:15652"] .wf-veg-scroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain;user-select:none;cursor:grab}
+.wf-canvas[data-view="389:15652"] .wf-veg-scroll button{cursor:grab}
+.wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"],.wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"] button{cursor:grabbing}
