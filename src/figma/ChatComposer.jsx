@@ -10,14 +10,34 @@ export function replyFor(q,state){
  if(/기기|연결|등록|wifi|wi-fi/i.test(q))return '내 미니팜에서 기기를 등록하고 Wi-Fi 연결 상태를 확인할 수 있어요. 스마트 제어에서 온도와 조명, 급수 상태를 살펴보세요.';
  return '이야기해 줘서 고마워요. 팜이의 체험 상담에서는 재배, 물 보충, 온도, 조명과 기기 관리에 대해 안내할 수 있어요. 무엇이 궁금한가요?';
 }
+const topicChoices=[
+ {label:'미니팜 상태 확인',destination:'389:12742'},
+ {label:'식물 키우기 고민',destination:'476:1726'},
+ {label:'오늘의 일상 이야기',destination:'476:1845'},
+];
+function TopicChoices({top,go}){
+ return <section className="wf-chat-topic-card" aria-label="함께 이야기할 주제" style={{top}}>
+   <p className="wf-chat-topic-title">함께 이야기할 주제</p>
+   {topicChoices.map(({label,destination})=><button type="button" key={destination} onClick={()=>go(destination)}><span aria-hidden="true">○</span>{label}</button>)}
+ </section>
+}
 export function ChatComposer({id,frame,value,onChange,onSend,history,go}){
- const log=useRef(null);useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[history]);
+ const log=useRef(null);
+ const defaultScreen=id==='389:12673'||id==='389:12704';
+ // Conversation stays available on the home chat. A selected topic can still
+ // open the original designed prototype, without erasing the saved messages.
+ const showHistory=history.length>0&&(defaultScreen||history.some(m=>m.screen===id));
+ useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[history,id,showHistory]);
  if(!chatIds.has(id))return null;
  const short=shortChatIds.has(id), y=frame.h-73;
+ const showChoices=defaultScreen||showHistory;
+ const coverTop=showHistory?86:id==='389:12673'?310:id==='389:12704'?220:408;
+ const choicesTop=showHistory?y-176:id==='389:12704'?227:330;
  return <>
-  {short&&<div className="wf-chat-cover" style={{top:408,height:frame.h-408}}/>}
-  {!!history.length&&<div className="wf-chat-history" ref={log} role="log" aria-label="팜이와 나눈 대화" style={{top:86,height:y-110}}>{history.map((m,i)=><div key={i} className={'wf-chat-msg '+m.role}>{m.text}</div>)}</div>}
-  {short&&!history.length&&<button type="button" className="wf-chat-register" style={{top:y-32}} onClick={()=>go('389:11937')}>미니팜이 등록되어 있으신가요? <u>등록하기</u></button>}
+  {(short||showHistory)&&<div className="wf-chat-cover" style={{top:coverTop,height:frame.h-coverTop}}/>}
+  {showHistory&&<div className="wf-chat-history" ref={log} role="log" aria-label="팜이와 나눈 대화" style={{top:86,height:choicesTop-98}}>{history.map((m,i)=><div key={i} className={'wf-chat-msg '+m.role}>{m.text}</div>)}</div>}
+  {showChoices&&<TopicChoices top={choicesTop} go={go}/>}
+  {short&&!showHistory&&<button type="button" className="wf-chat-register" style={{top:y-32}} onClick={()=>go('389:11937')}>미니팜이 등록되어 있으신가요? <u>등록하기</u></button>}
   <form className="wf-chat-composer" style={{top:y}} onSubmit={e=>{e.preventDefault();onSend()}}>
    <input aria-label="팜이에게 묻기" value={value} onChange={e=>onChange(e.target.value)} placeholder="팜이에게 묻기" maxLength={300} autoComplete="off"/>
    <button type="submit" aria-label="메시지 전송"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>

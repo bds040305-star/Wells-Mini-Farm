@@ -161,3 +161,10 @@
 
 /* Retired carousel arrows must never reappear, including legacy cached markup. */
 .wf-veg-arrow{display:none!important}
+
+/* Native version of the three original Figma conversation topic choices. */
+.wf-chat-topic-card{position:absolute;left:24px;width:342px;z-index:37;box-sizing:border-box;background:#fff;border:1px solid #e2ebe4;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 18px #1731260b}
+.wf-chat-topic-title{font-size:14px;font-weight:500;color:#202d25;margin:0 0 4px;line-height:21px}
+.wf-chat-topic-card button{height:30px;display:flex;align-items:center;gap:10px;text-align:left;font-family:inherit;font-size:14px;font-weight:500;color:#202d25;background:transparent;border:0;padding:0 4px;cursor:pointer;border-radius:8px}
+.wf-chat-topic-card button span{font-size:17px;color:#117539;line-height:1}
+.wf-chat-topic-card button:is(:hover,:focus-visible){background:#edf7ef;color:#117539}
