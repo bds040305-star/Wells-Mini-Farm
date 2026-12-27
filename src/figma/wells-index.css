@@ -162,3 +162,7 @@
 .wf-canvas[data-crop="청경채"] [data-node-id="691:3757"],
 .wf-canvas[data-crop="적소렐"] [data-node-id="691:3766"],
 .wf-canvas[data-crop="케일"] [data-node-id="691:3772"]{color:#14452b;font-weight:700}
+
+/* End the sharp landscape 32px beneath the structure CTA, preserving its crop above. */
+.wf-design .wf-hero-landscape{height:560px;overflow:hidden;filter:none}
+.wf-design .wf-hero-landscape img{height:622px;filter:none}

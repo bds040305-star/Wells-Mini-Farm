@@ -84,7 +84,7 @@ export default function WellsIndexNew() {
           <img alt="" className="block max-w-none size-full" src={imgEllipse3} />
         </div>
       </div>
-      <div className="absolute blur-[2px] h-[622px] left-0 top-[208px] w-[390px]" data-node-id="691:3525" data-name="ChatGPT Image 2026년 9월 22일 오전 11_48_36 2">
+      <div className="absolute left-0 top-[208px] w-[390px] wf-hero-landscape" data-node-id="691:3525" data-name="ChatGPT Image 2026년 9월 22일 오전 11_48_36 2">
         <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgChatGptImage20269221148362} />
       </div>
       <div className="absolute content-stretch flex flex-col gap-[12px] items-start left-[24px] overflow-clip top-[148px] w-[334px]" data-node-id="691:3526" data-name="Hero title">
