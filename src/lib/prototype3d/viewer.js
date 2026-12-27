@@ -128,14 +128,12 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   // Keep the supplied model driven by the host page's scroll rather than an iframe.
   function updateScroll() {
     const rect = journey.getBoundingClientRect();
-    // Inline: assembled on entry, explode in the middle of the viewport,
-    // hold the exploded pose briefly, then reassemble just above center.
-    // The full viewer keeps its existing scroll direction and slider.
+    // Inline: open while scrolling down across the middle of the viewport,
+    // stay open below that point, and close when scrolling back up.
+    // The full viewer keeps its existing manual slider behavior.
     const centerRatio = (rect.top + rect.height / 2) / Math.max(1, innerHeight);
-    const opening = 1 - THREE.MathUtils.smoothstep(centerRatio, .58, .78);
-    const closing = THREE.MathUtils.smoothstep(centerRatio, .36, .49);
     targetAmount = inline
-      ? opening * closing
+      ? 1 - THREE.MathUtils.smoothstep(centerRatio, .48, .67)
       : THREE.MathUtils.clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
     onProgress(targetAmount);
   }

@@ -220,3 +220,19 @@
 .wf-design [data-node-id="691:3778"],
 .wf-design .wf-guide-icon,
 .wf-design .wf-guide-explanation{translate:0 -20px}
+
+/* Reveal the original five feature cards as they individually enter view.
+   Translate only their rendered children; the Figma display:contents wrappers
+   and absolute layout stay unchanged. */
+.wf-design [data-feature-reveal] :is(p,[data-name="Rectangle"]){
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),translate .55s cubic-bezier(.22,.61,.36,1);
+}
+.wf-design [data-feature-reveal][data-reveal="waiting"] :is(p,[data-name="Rectangle"]){
+  opacity:0;
+  translate:0 14px;
+}
+@media(prefers-reduced-motion:reduce){
+  .wf-design [data-feature-reveal] :is(p,[data-name="Rectangle"]){
+    opacity:1!important;translate:none!important;transition:none!important;
+  }
+}

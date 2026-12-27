@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useLayoutEffect,useRef,useState} from "react";
 import { Bell } from "lucide-react";
 const assetPathPrefix = import.meta.env.BASE_URL + "wells-figma";
 const imgChatGptImage20269221148362 = `${assetPathPrefix}/36c565f6825c8457.png`;
@@ -63,13 +63,46 @@ const controlGuide=[
   {name:"타이머 버튼",title:"타이머 설정",center:327,icon:assetPathPrefix+"/home-control-timer-active.svg"}
 ];
 export default function WellsIndexNew() {
+  const rootRef=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const cards=Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-feature-reveal]')??[]);
+    if(!cards.length)return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
+      cards.forEach(card=>card.dataset.reveal='shown');return;
+    }
+    const scheduled=new Set<HTMLElement>();
+    const timers:number[]=[];
+    const backgrounds=cards.map(card=>card.querySelector<HTMLElement>('[data-name="Rectangle"]'));
+    let nextAt=performance.now();
+    cards.forEach(card=>card.dataset.reveal='waiting');
+    const revealThrough=(index:number)=>{
+      const now=performance.now();
+      for(let i=0;i<=index;i++){
+        const card=cards[i];
+        if(scheduled.has(card))continue;
+        scheduled.add(card);
+        const bg=backgrounds[i];
+        if(bg)observer.unobserve(bg);
+        const at=Math.max(now,nextAt);
+        timers.push(window.setTimeout(()=>card.dataset.reveal='shown',at-now));
+        nextAt=at+120;
+      }
+    };
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).map(entry=>backgrounds.indexOf(entry.target as HTMLElement));
+      if(visible.length)revealThrough(Math.max(...visible));
+    },{rootMargin:'0px 0px -18% 0px',threshold:.08});
+    backgrounds.forEach(bg=>{if(bg)observer.observe(bg)});
+    return()=>{observer.disconnect();timers.forEach(timer=>window.clearTimeout(timer));};
+  },[]);
+
   const [selectedGuide,setSelectedGuide]=useState(0);
   const guide=controlGuide[selectedGuide];
   const [selectedProduct,setSelectedProduct]=useState(() => {try{return JSON.parse(localStorage.getItem("wells-demo-v2")||"{}").model==="Slim"?"Slim":"Wide"}catch{return "Wide"}});
   const isSlim=selectedProduct==="Slim";
   const select=(v:"Wide"|"Slim")=>{setSelectedProduct(v);window.dispatchEvent(new CustomEvent("wf-product",{detail:v}));};
   return (
-    <div className="bg-white relative size-full" data-node-id="691:3518" data-name="메인페이지">
+    <div ref={rootRef} className="bg-white relative size-full" data-node-id="691:3518" data-name="메인페이지">
       <div className="absolute wf-closing-background left-0 top-[3383px] w-[390px]" data-node-id="691:3519" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1017' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(31.2 0 0 17.289 136.5 844.11)'><stop stop-color='rgba(203,246,228,0.85)' offset='0'/><stop stop-color='rgba(203,246,228,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1017' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(30.81 0 0 25.425 374.4 640.71)'><stop stop-color='rgba(203,242,255,0.54)' offset='0'/><stop stop-color='rgba(203,242,255,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1017' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(31.2 0 0 26.442 39 457.65)'><stop stop-color='rgba(203,238,255,0.62)' offset='0'/><stop stop-color='rgba(203,238,255,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1017' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.54 0 0 21.866 358.8 223.74)'><stop stop-color='rgba(212,246,233,0.85)' offset='0'/><stop stop-color='rgba(212,246,233,0)' offset='1'/></radialGradient></defs></svg>\")" }} data-name="빛 / 오팔 그라데이션" />
       <div className="absolute h-[1733px] left-0 top-[944px] w-[390px]" data-node-id="691:3520" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1733' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(31.2 0 0 27.728 386.1 1455.7)'><stop stop-color='rgba(205,238,255,0.63)' offset='0'/><stop stop-color='rgba(205,238,255,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1733' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.15 0 0 38.126 54.6 1109.1)'><stop stop-color='rgba(212,247,237,0.84)' offset='0'/><stop stop-color='rgba(212,247,237,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1733' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(29.25 0 0 27.728 331.5 727.86)'><stop stop-color='rgba(213,244,255,0.64)' offset='0'/><stop stop-color='rgba(213,244,255,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1733' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(29.055 0 0 33.793 390 450.58)'><stop stop-color='rgba(197,235,255,0.55)' offset='0'/><stop stop-color='rgba(197,235,255,0)' offset='1'/></radialGradient></defs></svg>\"), url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 390 1733' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(31.59 0 0 31.194 46.8 329.27)'><stop stop-color='rgba(194,245,223,0.73)' offset='0'/><stop stop-color='rgba(194,245,223,0)' offset='1'/></radialGradient></defs></svg>\")" }} data-name="빛 / 오팔 그라데이션" />
       <div className="absolute left-[-90px] size-[315px] top-[-8px]" data-node-id="691:3521" data-name="Ellipse">
@@ -221,7 +254,7 @@ Your planet."
           </div>
         </div>
         <div className="absolute contents left-[-6px] top-[-188px]" data-node-id="691:3595">
-          <div className="absolute contents left-[-6px] top-[-188px]" data-node-id="691:3596">
+          <div className="absolute contents left-[-6px] top-[-188px]" data-node-id="691:3596" data-feature-reveal="1">
             <div className="absolute contents left-[-6px] top-[-188px]" data-node-id="691:3597">
               <div className="absolute border border-[#ffffffe0] border-solid h-[82px] left-[-6px] rounded-[19px] shadow-[0px_5px_18px_0px_#214f460f] top-[-188px] w-[342px]" data-node-id="691:3598" style={{ backgroundImage: "linear-gradient(173.34691490372663deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Rectangle" />
             </div>
@@ -238,7 +271,7 @@ Your planet."
               LED 점등과 함께 간편하게 시작해요.
             </p>
           </div>
-          <div className="absolute contents left-[-6px] top-[-90px]" data-node-id="691:3603">
+          <div className="absolute contents left-[-6px] top-[-90px]" data-node-id="691:3603" data-feature-reveal="2">
             <div className="absolute border border-[#ffffffe0] border-solid h-[82px] left-[-6px] rounded-[19px] shadow-[0px_5px_18px_0px_#214f460f] top-[-90px] w-[342px]" data-node-id="691:3604" style={{ backgroundImage: "linear-gradient(173.34691490372663deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Rectangle" />
             <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[28px] left-[14px] text-[#117539] text-[20px] top-[-65px] tracking-[-1%] w-[32px]" data-node-id="691:3605">
               02
@@ -253,7 +286,7 @@ Your planet."
               원하는 재배 모드를 손쉽게 선택해요.
             </p>
           </div>
-          <div className="absolute contents left-[-6px] top-[8px]" data-node-id="691:3609">
+          <div className="absolute contents left-[-6px] top-[8px]" data-node-id="691:3609" data-feature-reveal="3">
             <div className="absolute border border-[#ffffffe0] border-solid h-[82px] left-[-6px] rounded-[19px] shadow-[0px_5px_18px_0px_#214f460f] top-[8px] w-[342px]" data-node-id="691:3610" style={{ backgroundImage: "linear-gradient(173.34691490372663deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Rectangle" />
             <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[28px] left-[14px] text-[#117539] text-[20px] top-[33px] tracking-[-1%] w-[32px]" data-node-id="691:3611">
               03
@@ -268,7 +301,7 @@ Your planet."
               생활 리듬에 맞춰 시간을 설정해요.
             </p>
           </div>
-          <div className="absolute contents left-[-6px] top-[106px]" data-node-id="691:3615">
+          <div className="absolute contents left-[-6px] top-[106px]" data-node-id="691:3615" data-feature-reveal="4">
             <div className="absolute border border-[#ffffffe0] border-solid h-[82px] left-[-6px] rounded-[19px] shadow-[0px_5px_18px_0px_#214f460f] top-[106px] w-[342px]" data-node-id="691:3616" style={{ backgroundImage: "linear-gradient(173.34691490372663deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Rectangle" />
             <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[28px] left-[14px] text-[#117539] text-[20px] top-[131px] tracking-[-1%] w-[32px]" data-node-id="691:3617">
               04
@@ -283,7 +316,7 @@ Your planet."
               배수 기능으로 관리까지 간편하게.
             </p>
           </div>
-          <div className="absolute contents left-[-6px] top-[204px]" data-node-id="691:3621">
+          <div className="absolute contents left-[-6px] top-[204px]" data-node-id="691:3621" data-feature-reveal="5">
             <div className="absolute border border-[#ffffffe0] border-solid h-[82px] left-[-6px] rounded-[19px] shadow-[0px_5px_18px_0px_#214f460f] top-[204px] w-[342px]" data-node-id="691:3622" style={{ backgroundImage: "linear-gradient(173.34691490372663deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} data-name="Rectangle" />
             <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Bold'] font-bold leading-[28px] left-[14px] text-[#117539] text-[20px] top-[229px] tracking-[-1%] w-[32px]" data-node-id="691:3623">
               05
