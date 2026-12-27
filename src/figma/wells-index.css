@@ -181,3 +181,7 @@
 /* The fixed chat badge remains; remove the duplicate inline mascot and close its gap. */
 .wf-design .wf-product-intro{top:880px}
 .wf-design [data-node-id="691:3520"]{top:880px!important;height:1797px!important}
+
+/* Reserve enough closing-section clearance for the fixed 72px farm bar. */
+.wf-design .wf-closing-background{height:1129px}
+.wf-design .wf-main-footer{top:4512px}
