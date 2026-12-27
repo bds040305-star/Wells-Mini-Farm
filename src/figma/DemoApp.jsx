@@ -59,7 +59,7 @@ function DemoApp(){
  if(['389:11543','469:1782','389:12604','389:12141'].includes(id)&&/인증하고 가입하기|인증하기|다시 인증하기|이메일 변경/.test(n)){if((d.code||'')!=='123456'){notify('체험 인증번호는 123456이에요.');if(id!=='389:12141')go('389:12604');return}if(id==='389:12141'){go('389:12162');return}go('389:11555');return}
  if(['389:11543','469:1782','389:12604','389:12141'].includes(id)&&n.includes('다시 받기')){notify('시연용 인증번호: 123456 (실제 메일 발송 없음)')}
  if(isSocial(id)&&/동의하고/.test(n)){if(!st.terms[0]||!st.terms[1]){notify('필수 약관에 동의해 주세요.');return}commit(s=>({...s,nickname:d.nickname||'초록이'}));go(id.startsWith('389')?'389:11744':'468:1601');return}
- if(isRental(id)&&n.includes('상담 신청하기')){if(!(d.contactName??(id==='468:1482'?'초록이':''))||!(d.phone??(id==='468:1482'?'010-0000-0000':''))||!st.rentalConsent){notify('제품, 이름, 연락처, 희망 시간 및 동의를 확인해 주세요.');return}go('468:1518');return}
+ if(isRental(id)&&n.includes('상담 신청하기')){if(!(d.contactName??(id==='468:1482'?'초록이':'')).trim()||!(d.phone??(id==='468:1482'?'010-0000-0000':'')).trim()||!st.rentalConsent){notify('이름·연락처·필수 동의를 확인해 주세요.');return}clearTimeout(toastTimer.current);setToast('');go('468:1518');return}
  if(isRental(id)&&(/Wide|Slim|09–|12–|15–/.test(n)||n.includes('개인정보 제공 동의'))){return}
  if(id==='389:11881'&&/Primary button|저장|완료/.test(n))commit(s=>({...s,nickname:d.nickname||s.nickname}));
  if(id==='389:11937'&&/Primary button|다음/.test(n)){commit(s=>({...s,deviceName:d.deviceName||'우리 집 미니팜'}))}
@@ -123,6 +123,7 @@ function DemoApp(){
  {['389:13226','389:13269'].includes(id)&&<button className="wf-back-fallback" style={{left:318,top:28,width:44,height:44}} aria-label="메뉴 닫기" onClick={()=>go(primaryId)}/>}
  {backBounds&&<button className="wf-back-fallback" style={backBounds} aria-label="뒤로가기" onClick={back}/>}
  <LocalForms id={id} state={state} commit={commit} draft={draft} setDraft={setDraft} send={to=>to?go(to):submit()}/>
+ {isRental(id)&&<p className="wf-rental-validation" role="status" aria-live="polite">{toast}</p>}
  {['389:12315','389:12232'].includes(id)&&<div className="wf-journal-day" style={{top:216,left:24,width:342,height:51}} aria-label="재배 일차 선택">{[10,11,12,13,14].map(d=><button key={d} className={d===day?'active':''} onClick={()=>{setDay(d);notify(d===12?'12일차 일지':'다른 일차의 별도 기록은 아직 없어요.')}}>{d}일차</button>)}</div>}
 
  </div></main>
@@ -134,7 +135,7 @@ function DemoApp(){
  <input ref={photoRef} hidden type="file" accept="image/*" onChange={e=>selectPhoto(e.target.files?.[0])}/>
  {photoOpen&&<div className="wf-modal" role="dialog" aria-modal="true" aria-label="사진 선택"><div><h2>재배 사진 추가</h2><button onClick={()=>photoRef.current.click()}>내 사진 선택</button><button onClick={()=>{setPhoto('');setPhotoOpen(false);go(photoTarget)}}>예시 사진으로 체험</button><button onClick={()=>setPhotoOpen(false)}>취소</button></div></div>}
  {modelOpen&&<div className="wf-modal wf-model-modal" role="dialog" aria-modal="true" aria-label="3D 구조 분해 체험"><div><header><h2>제품 구조 3D 체험</h2><button onClick={()=>setModelOpen(false)} aria-label="닫기">×</button></header><Prototype3D/></div></div>}
- {toast&&<div className="wf-toast" role="status">{toast}</div>}
+ {toast&&!isRental(id)&&<div className="wf-toast" role="status">{toast}</div>}
  </div>
 }
 export default DemoApp;

@@ -145,3 +145,6 @@
 .wf-floating-fami img{animation:none!important;transform:none!important;position:relative;z-index:1}
 .wf-floating-fami span{position:absolute;display:grid;place-items:center;padding:0;box-sizing:border-box;font-size:0!important;line-height:0!important;z-index:2;transform:none!important}
 .wf-floating-fami span::before{content:"";display:block;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 10.5 8 5.5 13 10.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Keep rental validation next to its action, without moving the form or overlaying the button. */
+.wf-rental-validation{position:absolute;left:24px;top:684px;width:342px;height:23px;display:flex;align-items:center;margin:0;font-size:12px;line-height:16px;font-weight:500;color:#a53629;word-break:keep-all;pointer-events:none;z-index:28}
