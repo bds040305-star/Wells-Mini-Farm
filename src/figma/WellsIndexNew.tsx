@@ -56,7 +56,16 @@ const imgIcon1 = `${assetPathPrefix}/600550a9b7fca53a.svg`;
 const imgIcon2 = `${assetPathPrefix}/0000c676ed5a75f0.svg`;
 const img8 = `${assetPathPrefix}/31c8c89b53be0f3c.svg`;
 
+const controlGuide=[
+  {name:"전원 버튼",title:"전원버튼(LED점등)",description:"전원을 켜고 LED 점등 상태를 확인해요.",center:65,icon:imgIconPower},
+  {name:"재배 모드",title:"재배 모드 선택",description:"채소에 맞는 재배 모드를 선택해요.",center:130,icon:assetPathPrefix+"/home-control-mode-active.svg"},
+  {name:"조명 버튼",title:"조명 조절",description:"LED 조명의 밝기를 조절해요.",center:196,icon:assetPathPrefix+"/home-control-light-active.svg"},
+  {name:"잠금 버튼",title:"잠금 설정",description:"실수로 버튼을 누르지 않도록 잠가요.",center:260,icon:assetPathPrefix+"/home-control-lock-active.svg"},
+  {name:"타이머 버튼",title:"타이머 설정",description:"생활 리듬에 맞춰 시간을 설정해요.",center:327,icon:assetPathPrefix+"/home-control-timer-active.svg"}
+];
 export default function WellsIndexNew() {
+  const [selectedGuide,setSelectedGuide]=useState(0);
+  const guide=controlGuide[selectedGuide];
   const [selectedProduct,setSelectedProduct]=useState(() => {try{return JSON.parse(localStorage.getItem("wells-demo-v2")||"{}").model==="Slim"?"Slim":"Wide"}catch{return "Wide"}});
   const isSlim=selectedProduct==="Slim";
   const select=(v:"Wide"|"Slim")=>{setSelectedProduct(v);window.dispatchEvent(new CustomEvent("wf-product",{detail:v}));};
@@ -302,25 +311,11 @@ Your planet."
           <p className="leading-[22px]">경험해 보세요.</p>
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-['Noto_Sans_KR:Medium'] font-medium leading-[16px] left-[18px] text-[12px] text-[color:var(--color-ui-green-cta,#228b38)] top-[3632px] tracking-[-1%] whitespace-nowrap" data-node-id="691:3630">
-        전원버튼(LED점등)
-      </p>
+      <div className="wf-guide-explanation" data-node-id="691:3630" role="status" aria-live="polite" style={{left:Math.min(286,Math.max(104,guide.center))}}>
+        <p className="wf-guide-title">{guide.title}</p><p className="wf-guide-description">{guide.description}</p>
+      </div>
       <div className="absolute border border-[#ffffffe0] border-solid h-[69px] left-[24px] rounded-[23px] shadow-[0px_5px_18px_0px_#214f460f] top-[3531px] w-[342px]" data-node-id="691:3631" style={{ backgroundImage: "linear-gradient(174.39432913879722deg, rgba(255, 255, 255, 0.94) 4.5455%, rgba(255, 255, 255, 0.59) 95.455%)" }} />
-      <div className="absolute left-[47px] size-[36px] top-[3548px]" data-node-id="691:3632" data-name="ICON / POWER">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconPower} />
-      </div>
-      <div className="absolute left-[calc(25%+14.5px)] size-[36px] top-[3548px]" data-node-id="691:3635" data-name="ICON / MODE">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconMode} />
-      </div>
-      <div className="absolute left-[calc(25%+80.5px)] size-[36px] top-[3548px]" data-node-id="691:3638" data-name="ICON / LIGHT">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLight} />
-      </div>
-      <div className="absolute left-[calc(50%+47px)] size-[36px] top-[3547px]" data-node-id="691:3641" data-name="ICON / LOCK">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLock} />
-      </div>
-      <div className="absolute left-[calc(75%+16.5px)] size-[36px] top-[3549px]" data-node-id="691:3646" data-name="ICON / TIMER">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconTimer} />
-      </div>
+      {controlGuide.map((item,i)=><button key={item.name} type="button" data-native-action="true" className="wf-guide-icon" data-node-id={["691:3632","691:3635","691:3638","691:3641","691:3646"][i]} aria-pressed={selectedGuide===i} aria-label={item.name+" 설명"} onClick={()=>setSelectedGuide(i)} style={{left:item.center-30}}><img alt="" src={item.icon}/></button>)}
       <div className="absolute h-[37px] left-[calc(25%+64.5px)] top-[3546px] w-0" data-node-id="691:3650">
         <div className="absolute inset-[-1.35%_-0.5px]">
           <img alt="" className="block max-w-none size-full" src={imgVector7} />
@@ -641,15 +636,15 @@ Your planet."
           </div>
         </div>
       </div>
-      <div className="absolute h-[37px] left-[65px] top-[3586px] w-0" data-node-id="691:3776">
+      <div className="absolute h-[37px] left-[65px] top-[3586px] w-0" data-node-id="691:3776" style={{left:guide.center}}> 
         <div className="absolute inset-[-2.7%_-1px]">
           <img alt="" className="block max-w-none size-full" src={imgVector18} />
         </div>
       </div>
-      <div className="absolute left-[62px] size-[6px] top-[3620px]" data-node-id="691:3777">
+      <div className="absolute left-[62px] size-[6px] top-[3620px]" data-node-id="691:3777" style={{left:guide.center-3}}> 
         <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse6} />
       </div>
-      <div className="absolute left-[60px] size-[10px] top-[3618px]" data-node-id="691:3778">
+      <div className="absolute left-[60px] size-[10px] top-[3618px]" data-node-id="691:3778" style={{left:guide.center-5}}> 
         <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse7} />
       </div>
       <div className="absolute backdrop-blur-[9px] content-stretch drop-shadow-[0px_8px_12px_#1c3b2e0f] flex h-[62px] items-center justify-between left-[16px] overflow-clip pl-[20px] pr-[12px] rounded-[31px] top-[19px] w-[358px]" data-node-id="691:3779" data-name="Header / 01 / SOFT CAPSULE">

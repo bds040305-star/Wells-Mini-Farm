@@ -109,14 +109,7 @@ function DemoApp(){
  const vegPointerMove=e=>{const drag=vegDrag.current;if(!drag||drag.pointerId!==e.pointerId)return;const delta=e.clientX-drag.x;if(!drag.moved&&Math.abs(delta)<6)return;if(!drag.moved){drag.moved=true;vegSuppressClick.current=true;e.currentTarget.setPointerCapture(e.pointerId);e.currentTarget.dataset.dragging='true'};e.preventDefault();e.currentTarget.scrollLeft=drag.start-delta/scale};
  const vegPointerEnd=e=>{const drag=vegDrag.current;if(!drag||drag.pointerId!==e.pointerId)return;vegDrag.current=null;delete e.currentTarget.dataset.dragging;if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);if(drag.moved)setTimeout(()=>{vegSuppressClick.current=false},250)};
  const mainVeg=['상추','루콜라','청경채','적소렐','케일'];
- const supplemental=id===primaryId?[
- {x:25,y:3531,w:65,h:69,label:'전원 조작 체험',fn:()=>go(state.power?'390:16288':'389:13313')},
- {x:93,y:3531,w:65,h:69,label:'스마트 제어 모드',fn:()=>go('389:13384')},
- {x:158,y:3531,w:65,h:69,label:'조명 조작 체험',fn:()=>go('389:13432')},
- {x:224,y:3531,w:65,h:69,label:'급수 조작 체험',fn:()=>go('389:13506')},
- {x:289,y:3531,w:65,h:69,label:'스마트 제어 열기',fn:()=>go('389:13313')},
-
- ]:id==='389:13991'?[{x:40,y:280,w:314,h:32,label:'물 보충 방법 보기',fn:()=>go('389:14055')}]:id==='468:1659'?[{x:24,y:555,w:342,h:52,label:'비밀번호 변경하기',fn:()=>{const d=draftRef.current;if((d.newPassword||'').length<8||d.newPassword!==d.confirmPassword){notify('새 비밀번호 8자 이상 및 일치 여부를 확인해 주세요.');return}go('470:5019')}}]:id==='389:12439'?[{x:24,y:668,w:342,h:28,label:'회원가입하기',fn:()=>go('389:11494')}]:[];
+ const supplemental=id===primaryId?[]:id==='389:13991'?[{x:40,y:280,w:314,h:32,label:'물 보충 방법 보기',fn:()=>go('389:14055')}]:id==='468:1659'?[{x:24,y:555,w:342,h:52,label:'비밀번호 변경하기',fn:()=>{const d=draftRef.current;if((d.newPassword||'').length<8||d.newPassword!==d.confirmPassword){notify('새 비밀번호 8자 이상 및 일치 여부를 확인해 주세요.');return}go('470:5019')}}]:id==='389:12439'?[{x:24,y:668,w:342,h:28,label:'회원가입하기',fn:()=>go('389:11494')}]:[];
  return <div className="wf-shell">
  {authForms.has(id)&&<p className="wf-auth-note">체험용 정보만 입력해 주세요. 실제 계정·이메일과 연동하지 않아요.</p>}
  <main aria-label={frame.name} className="wf-view" style={{width:390*scale}}><div className="wf-canvas" data-view={id} data-crop={id===primaryId?state.vegetable:undefined} style={{width:390,height:frame.h,zoom:scale}}><div ref={content} className="wf-design" style={{width:390,height:frame.h}} aria-label={frame.name}><Suspense fallback={<p className="wf-loading">화면을 준비하고 있어요.</p>}><CropProvider crop={state.vegetable}><Visual/></CropProvider></Suspense></div>

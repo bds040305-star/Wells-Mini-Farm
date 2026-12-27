@@ -192,3 +192,12 @@
 .wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"],.wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"] button{cursor:grabbing}
 /* Match the supplied Figma crop: the bok choy fans toward the right. */
 .wf-design [data-node-id="691:3760"] img{transform:rotate(32deg);transform-origin:50% 50%}
+
+/* Inline product-control explanations, never navigation to another screen. */
+.wf-design .wf-guide-icon{position:absolute;top:3531px;width:60px;height:69px;display:grid;place-items:center;pointer-events:auto;z-index:2;border-radius:14px;background:transparent;cursor:pointer}
+.wf-design .wf-guide-icon img{display:block;width:36px;height:36px;opacity:.4;transition:opacity .2s ease}
+.wf-design .wf-guide-icon[aria-pressed="true"] img{opacity:1}
+.wf-design .wf-guide-icon:focus-visible{outline:2px solid #2f8f4e;outline-offset:-5px}
+.wf-design .wf-guide-explanation{position:absolute;top:3631px;transform:translateX(-50%);text-align:center;width:202px;max-width:100%;color:#228b38;font-size:12px;line-height:17px}
+.wf-guide-title{font-weight:600}
+.wf-guide-description{font-weight:400;color:#59665d;margin-top:4px!important;word-break:keep-all}
