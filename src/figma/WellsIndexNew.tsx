@@ -8,7 +8,6 @@ const img20261010417231 = `${assetPathPrefix}/30a4f8249b271842.png`;
 const img20261010417331 = `${assetPathPrefix}/ff25efa05cd4b1b3.png`;
 const img20261010417401 = `${assetPathPrefix}/8616ca258f291dd8.png`;
 const img001883410701 = `${assetPathPrefix}/80eb661e00571f46.png`;
-const imgWellsFarmBlender = `${assetPathPrefix}/3e2c3eae431cdc74.png`;
 const img1 = `${assetPathPrefix}/30815e477a9e1247.png`;
 const img3 = `${assetPathPrefix}/ed405a7e591487e9.png`;
 const img5 = `${assetPathPrefix}/94d6e181bd775020.png`;
@@ -504,11 +503,6 @@ Your planet."
           <div className="wf-product-detail-cta" data-node-id="694:3995">
             <p data-node-id="694:3994">자세히 보기</p>
           </div>
-        </div>
-      </div>
-      <div className="absolute h-[297px] left-0 top-[1680px] w-[391px]" data-node-id="691:3733" data-name="Wells Farm · Blender 분해도">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-[104%] left-[-3.66%] max-w-none top-[-2%] w-[103.73%]" src={imgWellsFarmBlender} />
         </div>
       </div>
       <div className="absolute content-stretch flex flex-col items-start left-[23px] overflow-clip top-[1575px] w-[342px]" data-node-id="691:3734" data-name="제목과 설명">
