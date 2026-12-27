@@ -52,6 +52,11 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   root.rotation.set(0.08, -0.55, 0);
   scene.add(root);
   const model = gltf.scene;
+  // The front photo is a separate plane over an already-transparent glass pane.
+  // Hide only that plane, preserving the glass, door frame and all other parts.
+  const photoCard = model.getObjectByName("photocard");
+  if (photoCard) photoCard.visible = false;
+  canvas.dataset.photoCardTransparent = String(Boolean(photoCard && !photoCard.visible));
   model.traverse((object) => {
     if (!object.isMesh) return;
     const materials = Array.isArray(object.material) ? object.material : [object.material];

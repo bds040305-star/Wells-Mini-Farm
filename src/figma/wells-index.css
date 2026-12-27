@@ -112,7 +112,7 @@
 .wf-new-bell,.wf-design [data-node-id="691:3781"]{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid #fffffff2;box-shadow:0 8px 24px #1c3b2e14;display:grid;place-items:center;color:#14452b;backdrop-filter:blur(9px)}
 .wf-notification-dot{position:absolute;right:10px;top:10px;width:8px;height:8px;background:#0a793d;border-radius:50%;pointer-events:none}
 .wf-design [data-node-id="691:3779"]{background:transparent;border:0;backdrop-filter:none;filter:none;padding-left:16px;padding-right:5px;overflow:visible}
-.wf-design [data-node-id="691:3795"]{left:20px!important;transform:none;text-align:left}
+.wf-design [data-node-id="691:3795"]{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;text-align:center;white-space:nowrap;margin:0}
 .wf-design [data-node-id="691:3794"]{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.48);backdrop-filter:blur(12px);box-shadow:inset 0 0 12px rgba(255,255,255,.04)}
 .wf-design [data-node-id="691:3791"]{background:rgba(245,253,247,.84)}
 .wf-design [data-node-id="691:3804"]{background:rgba(245,253,247,.80);backdrop-filter:blur(10px)}
@@ -236,3 +236,53 @@
     opacity:1!important;translate:none!important;transition:none!important;
   }
 }
+
+/* Existing hero light ellipses drift slowly, independently of fixed content. */
+.wf-design [data-node-id="691:3521"],
+.wf-design [data-node-id="691:3522"],
+.wf-design [data-node-id="691:3523"],
+.wf-design [data-node-id="691:3524"]{pointer-events:none;will-change:translate}
+.wf-design [data-node-id="691:3521"]{animation:wf-hero-light-drift-a 24s ease-in-out infinite}
+.wf-design [data-node-id="691:3522"]{animation:wf-hero-light-drift-b 29s ease-in-out infinite}
+.wf-design [data-node-id="691:3523"]{animation:wf-hero-light-drift-b 26s ease-in-out -9s infinite}
+.wf-design [data-node-id="691:3524"]{animation:wf-hero-light-drift-a 31s ease-in-out -13s infinite reverse}
+@keyframes wf-hero-light-drift-a{
+  0%,100%{translate:0 0}
+  25%{translate:36px 19px}
+  50%{translate:12px 50px}
+  75%{translate:-17px 24px}
+}
+@keyframes wf-hero-light-drift-b{
+  0%,100%{translate:0 0}
+  25%{translate:-27px 30px}
+  50%{translate:14px 46px}
+  75%{translate:26px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wf-design [data-node-id="691:3521"],
+  .wf-design [data-node-id="691:3522"],
+  .wf-design [data-node-id="691:3523"],
+  .wf-design [data-node-id="691:3524"]{animation:none!important;translate:none!important}
+}
+
+/* Cover only the white EARTH lettering with a feathered nearby area of the
+   identical photograph, without changing the existing background image. */
+.wf-design [data-node-id="691:3552"] .wf-earth-cleanup{
+  position:absolute;left:223px;top:280px;width:92px;height:50px;
+  background-size:540px 811px;background-position:-223px -336px;
+  background-repeat:no-repeat;pointer-events:none;
+  mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%);
+}
+
+/* Main-screen filled pill CTAs: keep their original green at rest, use the
+   selected Wide button’s deep forest color on real hotspot hover/focus. */
+.wf-design [data-node-id="691:3717"],
+.wf-design .wf-product-detail-cta{
+  transition:background-color .24s ease;
+}
+.wf-design [data-node-id="691:3717"] p,
+.wf-design .wf-product-detail-cta p{font-weight:400!important}
+.wf-canvas:has(.wf-hotspot[data-action-id="394:759"]:is(:hover,:focus-visible)) [data-node-id="691:3717"],
+.wf-canvas:has(.wf-hotspot[data-action-id="694:3995"]:is(:hover,:focus-visible)) .wf-product-detail-cta,
+.wf-design [data-node-id="691:3717"]:hover,
+.wf-design .wf-product-detail-cta:hover{background-color:#14452b!important}

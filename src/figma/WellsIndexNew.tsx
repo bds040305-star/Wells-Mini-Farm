@@ -145,6 +145,7 @@ Your planet."
         <div className="absolute contents left-0 top-[2574px]" data-node-id="691:3550" data-name="Mask group">
           <div className="absolute h-[811px] left-[-119px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[119px_5px] mask-size-[390px_783px] rounded-tl-[24px] rounded-tr-[24px] top-[2569px] w-[540px]" data-node-id="691:3552" style={{ maskImage: `url("${img78F53Bbf7F230F49D2Ae84A0Fbb887851}")` }} data-name="78f53bbf7f230f49d2ae84a0fbb88785 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[24px] rounded-tr-[24px] size-full" src={img78F53Bbf7F230F49D2Ae84A0Fbb887852} />
+            <span aria-hidden="true" className="wf-earth-cleanup" style={{backgroundImage:`url("${img78F53Bbf7F230F49D2Ae84A0Fbb887852}")`}} />
           </div>
         </div>
         <div className="absolute content-stretch flex flex-col gap-[12px] items-start left-[24px] overflow-clip top-[2730px] w-[342px]" data-node-id="691:3553" data-name="2열 × 3행 기능 카드">
