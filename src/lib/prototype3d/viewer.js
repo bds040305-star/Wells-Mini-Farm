@@ -128,15 +128,15 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
   // Keep the supplied model driven by the host page's scroll rather than an iframe.
   function updateScroll() {
     const rect = journey.getBoundingClientRect();
-    // Inline: approach the exploded product from below, and finish assembling
-    // when its center reaches the upper half of the viewport. The full viewer
-    // keeps its existing progress direction and slider behavior.
-    const center = rect.top + rect.height / 2;
-    targetAmount = THREE.MathUtils.clamp(
-      inline ? (center - innerHeight * .60) / Math.max(1, innerHeight * .34) : -rect.top / Math.max(1, rect.height - innerHeight),
-      0,
-      1,
-    );
+    // Inline: assembled on entry, explode in the middle of the viewport,
+    // hold the exploded pose briefly, then reassemble just above center.
+    // The full viewer keeps its existing scroll direction and slider.
+    const centerRatio = (rect.top + rect.height / 2) / Math.max(1, innerHeight);
+    const opening = 1 - THREE.MathUtils.smoothstep(centerRatio, .58, .78);
+    const closing = THREE.MathUtils.smoothstep(centerRatio, .36, .49);
+    targetAmount = inline
+      ? opening * closing
+      : THREE.MathUtils.clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
     onProgress(targetAmount);
   }
   listen(window, "scroll", updateScroll);
