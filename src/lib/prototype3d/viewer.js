@@ -217,7 +217,7 @@ export async function mountViewer({ canvas, stage, journey, onProgress = () => {
     last = now;
     amount = motionPreference.matches
       ? targetAmount
-      : amount + (targetAmount - amount) * (1 - Math.exp(-dt * (inline ? 14 : 7)));
+      : amount + (targetAmount - amount) * (1 - Math.exp(-dt * (inline ? 9 : 7)));
     if (Math.abs(targetAmount - amount) < (inline ? 0.008 : 0.0001)) amount = targetAmount;
     pose(amount);
     positionCamera(amount);
