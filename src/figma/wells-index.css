@@ -241,28 +241,28 @@
 .wf-design [data-node-id="691:3521"],
 .wf-design [data-node-id="691:3522"],
 .wf-design [data-node-id="691:3523"],
-.wf-design [data-node-id="691:3524"]{pointer-events:none;will-change:translate}
-.wf-design [data-node-id="691:3521"]{animation:wf-hero-light-drift-a 24s ease-in-out infinite}
-.wf-design [data-node-id="691:3522"]{animation:wf-hero-light-drift-b 29s ease-in-out infinite}
-.wf-design [data-node-id="691:3523"]{animation:wf-hero-light-drift-b 26s ease-in-out -9s infinite}
-.wf-design [data-node-id="691:3524"]{animation:wf-hero-light-drift-a 31s ease-in-out -13s infinite reverse}
+.wf-design [data-node-id="691:3524"]{pointer-events:none;will-change:translate,scale}
+.wf-design [data-node-id="691:3521"]{animation:wf-hero-light-drift-a 12s ease-in-out infinite}
+.wf-design [data-node-id="691:3522"]{animation:wf-hero-light-drift-b 16s ease-in-out infinite}
+.wf-design [data-node-id="691:3523"]{animation:wf-hero-light-drift-b 14s ease-in-out -5s infinite}
+.wf-design [data-node-id="691:3524"]{animation:wf-hero-light-drift-a 18s ease-in-out -8s infinite reverse}
 @keyframes wf-hero-light-drift-a{
-  0%,100%{translate:0 0}
-  25%{translate:36px 19px}
-  50%{translate:12px 50px}
-  75%{translate:-17px 24px}
+  0%,100%{translate:0 0;scale:1}
+  25%{translate:88px 35px;scale:1.08}
+  50%{translate:38px 94px;scale:1.15}
+  75%{translate:-34px 45px;scale:1.04}
 }
 @keyframes wf-hero-light-drift-b{
-  0%,100%{translate:0 0}
-  25%{translate:-27px 30px}
-  50%{translate:14px 46px}
-  75%{translate:26px 9px}
+  0%,100%{translate:0 0;scale:1}
+  25%{translate:-58px 56px;scale:1.08}
+  50%{translate:38px 98px;scale:1.12}
+  75%{translate:67px 18px;scale:1.05}
 }
 @media(prefers-reduced-motion:reduce){
   .wf-design [data-node-id="691:3521"],
   .wf-design [data-node-id="691:3522"],
   .wf-design [data-node-id="691:3523"],
-  .wf-design [data-node-id="691:3524"]{animation:none!important;translate:none!important}
+  .wf-design [data-node-id="691:3524"]{animation:none!important;translate:none!important;scale:none!important}
 }
 
 /* Cover only the white EARTH lettering with a feathered nearby area of the
