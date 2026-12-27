@@ -1,6 +1,6 @@
 // Stable entry: always resolve the newest release before mounting the demo.
 const base=new URL('./',import.meta.url);
-const fallback={"entry":"assets/index-Dn1ecgR0.js","style":"assets/index-DkftcqvL.css"};
+const fallback={"entry":"assets/index-DVtZIBd9.js","style":"assets/index-DkftcqvL.css"};
 async function boot(){
  const request=new URL('release.json',base);
  request.searchParams.set('fresh',Date.now().toString());
