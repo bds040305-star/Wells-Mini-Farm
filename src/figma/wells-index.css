@@ -192,14 +192,3 @@
 .wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"],.wf-canvas[data-view="389:15652"] .wf-veg-scroll[data-dragging="true"] button{cursor:grabbing}
 /* Match the supplied Figma crop: the bok choy fans toward the right. */
 .wf-design [data-node-id="691:3760"] img{transform:rotate(32deg);transform-origin:50% 50%}
-
-/* Clickable carousel arrows, aligned with the crop image centers. */
-.wf-veg-arrow{position:absolute;top:3903px;width:44px;height:44px;display:grid;place-items:center;z-index:16;border:0;background:transparent;padding:0;cursor:pointer;transition:opacity .18s ease}
-.wf-veg-arrow-prev{left:0}
-.wf-veg-arrow-next{right:0}
-.wf-veg-arrow span{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(20,69,43,.22);border-radius:50%;background:rgba(255,255,255,.96);color:#14452b;box-shadow:0 2px 10px #14452b20}
-.wf-veg-arrow span::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-1px) rotate(45deg)}
-.wf-veg-arrow-prev span::after{transform:translateX(1px) rotate(-135deg)}
-.wf-veg-arrow:disabled{opacity:0;pointer-events:none}
-.wf-veg-arrow:not(:disabled):hover span{background:#14452b;color:#fff}
-.wf-veg-arrow:focus-visible{outline:2px solid #14452b;outline-offset:-3px;border-radius:50%}
